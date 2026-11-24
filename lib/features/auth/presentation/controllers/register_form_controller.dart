@@ -95,7 +95,7 @@ class RegisterFormController extends ChangeNotifier {
   void setBelt(String? value){
 
     if(value == null) return;
-    
+
     beltController.text = value;
     notifyListeners();
 
@@ -111,6 +111,7 @@ class RegisterFormController extends ChangeNotifier {
       nickname: nicknameController.text,
       password: passwordController.text,
       professorId: classRequestEntry.professorId,
+      cpf: cpfController.text.trim(),
       classId: classRequestEntry.classId,
       className: classRequestEntry.classUnit,
       confirmPassword: confirmPasswordController.text,

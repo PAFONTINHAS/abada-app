@@ -7,6 +7,7 @@ class UserRegistrationEntity {
   
   UserRegistrationEntity({
     required this.uid,
+    required this.cpf,
     required this.fullName,
     required this.email,
     required this.phone,
@@ -21,6 +22,7 @@ class UserRegistrationEntity {
   }); 
 
   final String uid;
+  final String cpf;
   final String fullName;
   final String email;
   final String phone;
@@ -43,6 +45,7 @@ class UserRegistrationEntity {
       fullName: userRegistrationParams.fullName,
       email: userRegistrationParams.email,
       phone: userRegistrationParams.phone,
+      cpf: userRegistrationParams.cpf,
       belt: userRegistrationParams.belt,
       nickname: userRegistrationParams.nickname,
       professor: userRegistrationParams.professorId,

@@ -6,6 +6,7 @@ class UserRegistrationParams {
     required this.email,
     required this.phone,
     required this.belt,
+    required this.cpf,
     required this.nickname,
     required this.classId,
     required this.className,
@@ -16,6 +17,7 @@ class UserRegistrationParams {
 
   final String fullName;
   final String email;
+  final String cpf;
   final String phone;
   final String password;
   final String confirmPassword;

@@ -4,6 +4,7 @@ import 'package:sistema_abada_capoeira/features/profile/domain/entities/tusca_en
 
 class UserProfileEntity {
   final String uid;
+  final String cpf;
   final String nickname;
   final String fullName;
   final String email;
@@ -21,12 +22,13 @@ class UserProfileEntity {
   const UserProfileEntity({
     required this.uid,
     this.nickname = '',
-    required this.fullName,
+    required this.cpf,
     required this.email,
-    required this.phoneNumber,
-    required this.currentBelt,
     required this.role,
     required this.tusca,
+    required this.fullName,
+    required this.phoneNumber,
+    required this.currentBelt,
     required this.lecturedClasses,
     required this.attendedClasses,
     this.photoUrl,
@@ -55,6 +57,7 @@ class UserProfileEntity {
     DateTime? tuscaExpirationDate,
     String? photoUrl,
     String? city,
+    String? cpf,
     String? state,
     List<String>? attendedClasses,
     List<String>? lecturedClasses,
@@ -62,6 +65,7 @@ class UserProfileEntity {
   }) {
     return UserProfileEntity(
       uid: uid ?? this.uid,
+      cpf: cpf ?? this.cpf,
       city: city ?? this.city,
       role: role ?? this.role,
       tusca: tusca ?? this.tusca,

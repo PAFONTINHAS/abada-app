@@ -96,6 +96,11 @@ class RouteController {
     context.go('/events');
   }
 
+  static void redirectToEventsSubscriptionsPage({required BuildContext context}){
+    context.go('/events/subscriptions');
+  }
+
+
   static void redirectToGraduationHistoryPage({required BuildContext context}) {
     context.push('classes/graduation_history');
   }
