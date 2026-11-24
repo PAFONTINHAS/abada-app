@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sistema_abada_capoeira/core/utils/abada_belts.dart';
 import 'package:sistema_abada_capoeira/features/auth/domain/entities/user_registration_params.dart';
 import 'package:sistema_abada_capoeira/features/auth/domain/usecases/register_user_usecase.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/models/register_phase.dart';
@@ -16,6 +17,8 @@ class RegisterFormController extends ChangeNotifier {
     confirmPasswordController.addListener(notifyListeners);
     nicknameController.addListener(notifyListeners);
     beltController.addListener(notifyListeners);
+
+    beltController.text = AbadaBelts.belts.first.belt;
   }
 
   @override
@@ -87,6 +90,15 @@ class RegisterFormController extends ChangeNotifier {
     _registerPhase = RegisterPhase.secondPhase;
 
     notifyListeners();
+  }
+
+  void setBelt(String? value){
+
+    if(value == null) return;
+    
+    beltController.text = value;
+    notifyListeners();
+
   }
 
   UserRegistrationParams _buildUserRegistrationParamsEntity(ClassRequestEntryEntity classRequestEntry){
