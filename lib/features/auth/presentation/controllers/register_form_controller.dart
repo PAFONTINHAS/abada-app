@@ -41,8 +41,10 @@ class RegisterFormController extends ChangeNotifier {
     passwordController.clear();
     confirmPasswordController.clear();
     nicknameController.clear();
-    beltController.clear();
+    cpfController.clear();
+    beltController.text = AbadaBelts.belts.first.belt;
   }
+
   TextEditingController fullNameController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -51,8 +53,6 @@ class RegisterFormController extends ChangeNotifier {
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController nicknameController = TextEditingController();
   TextEditingController beltController = TextEditingController();
-
-
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -111,7 +111,7 @@ class RegisterFormController extends ChangeNotifier {
       nickname: nicknameController.text,
       password: passwordController.text,
       professorId: classRequestEntry.professorId,
-      cpf: cpfController.text.trim(),
+      cpf: cpfController.text,
       classId: classRequestEntry.classId,
       className: classRequestEntry.classUnit,
       confirmPassword: confirmPasswordController.text,
@@ -119,16 +119,7 @@ class RegisterFormController extends ChangeNotifier {
     
   }
 
-  void cleanControllers(){
 
-    fullNameController.clear();
-    emailController.clear();
-    phoneController.clear();
-    beltController.clear();
-    nicknameController.clear();
-    passwordController.clear();
-    confirmPasswordController.clear();
-  }
 
   Future<bool> registerUser(ClassRequestEntryEntity classRequestEntry) async{
 
@@ -148,7 +139,7 @@ class RegisterFormController extends ChangeNotifier {
 
     }, (_){
       
-      cleanControllers();
+      cleanController();
       return true;
     });
 

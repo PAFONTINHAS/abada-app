@@ -57,6 +57,7 @@ class UserRegistrationEntity {
       'email': email.trim(),
       'phone': phone.trim(),
       'belt': belt.trim(),
+      'cpf': cpf.trim(),
       'fullName': fullName.trim(),
       'nickname': nickname.trim(),
       'professor': professor.trim(),
