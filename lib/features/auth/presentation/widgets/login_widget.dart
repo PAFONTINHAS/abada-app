@@ -80,18 +80,18 @@ class LoginWidget extends StatelessWidget {
 
           SizedBox(height: 35, child: Divider()),
 
-          FormButtonWidget(
-            text: "Entrar com o Google",
-            height: 52,
-            buttonCollor: ColorConstants.whiteColor,
-            textColor: Colors.black,
-            prefixImagePath: "assets/images/google.png",
-            onPressed: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (context) => HomeUserPage()));
-            },
-          ),
+          // FormButtonWidget(
+          //   text: "Entrar com o Google",
+          //   height: 52,
+          //   buttonCollor: ColorConstants.whiteColor,
+          //   textColor: Colors.black,
+          //   prefixImagePath: "assets/images/google.png",
+          //   onPressed: () {
+          //     Navigator.of(
+          //       context,
+          //     ).push(MaterialPageRoute(builder: (context) => HomeUserPage()));
+          //   },
+          // ),
         ],
       ),
     );
