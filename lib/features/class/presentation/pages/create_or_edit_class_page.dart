@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sistema_abada_capoeira/core/router/redirection_method.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
 import 'package:sistema_abada_capoeira/core/router/route_controller.dart';
 import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
@@ -38,14 +39,17 @@ class _CreateOrEditClassPageState extends State<CreateOrEditClassPage> {
 
       final formController = context.read<ClassFormController>();
       final scheduleController = context.read<ScheduleController>();
+      final locationController = context.read<CreateLocationController>();
 
       formController.clearControllers();
       scheduleController.clearFields();
+      locationController.cleanController();
 
       if(widget.classEntity == null) return;
 
       formController.beginEditing(widget.classEntity!);
       scheduleController.beginEditing(widget.classEntity!.schedule);
+      locationController.setFullAddress(widget.classEntity!.locationAddress);
     });
   }
 
@@ -105,14 +109,38 @@ class _CreateOrEditClassPageState extends State<CreateOrEditClassPage> {
               text: pageTitle,
               onPressed: () async{
 
-                final locationSaved = await createLocationController.saveLocation(
-                  name: formController.classUnitController.text,
-                  userId: user.uid,
-                );
+                LoggingService.displayInfo("Processando requisição");
 
-                final selectedLocationId = createLocationController.selectedLocationId;
+                String? selectedLocationId;
+                String? selectedLocationAddress;
 
-                if(!context.mounted || !locationSaved || selectedLocationId == null) return;
+                ClassEntity? classForEdit = formController.classForEdit;
+
+                if(isEditing && classForEdit != null && classForEdit.locationAddress == formController.locationController.text){
+
+                  LoggingService.displayInfo("Edição de turma. Endereço não alterado");
+
+                  selectedLocationId = classForEdit.locationId;
+                  selectedLocationAddress = classForEdit.locationAddress;
+
+                } else{
+
+                  LoggingService.displayInfo("Endereço alterado ou nova turma sendo criada");
+
+
+                  final locationSaved = await createLocationController.saveLocation(
+                    name: formController.classUnitController.text,
+                    userId: user.uid,
+                  );
+
+                  LoggingService.displayInfo("Location Saved: $locationSaved");
+
+                  selectedLocationId = createLocationController.selectedLocationId;
+                  selectedLocationAddress = createLocationController.selectedLocationAddress;
+
+
+                  if(!context.mounted || !locationSaved || selectedLocationId == null || selectedLocationAddress == null) return;
+                }
 
                 final scheduleList = scheduleController.scheduleList;
 
@@ -125,7 +153,7 @@ class _CreateOrEditClassPageState extends State<CreateOrEditClassPage> {
 
                 final classEntity = !isEditing
                     ? formController.buildClassEntity(scheduleList, user, selectedLocationId, createLocationController.fullAddress.text)
-                    : formController.buildUpdatedClassEntity(scheduleList);
+                    : formController.buildUpdatedClassEntity(scheduleList, selectedLocationId, selectedLocationAddress);
 
                 if(classEntity == null) return;
                 

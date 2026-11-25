@@ -57,7 +57,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
               if(registerPhase == RegisterPhase.firstPhase) RegisterFirstPhaseFormWidget(),
 
               if(registerPhase == RegisterPhase.secondPhase) RegisterSecondPhaseFormWidget(),
-
+              
               SizedBox(height: 20),
 
               if(registerPhase == RegisterPhase.secondPhase) SizedBox(height: 40),

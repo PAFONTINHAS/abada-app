@@ -55,7 +55,7 @@ class _RegisterSecondPhaseFormWidgetState extends State<RegisterSecondPhaseFormW
           controller: formController.nicknameController,
         ),
 
-        SizedBox(height: 15),
+        SizedBox(height: 20),
 
         DropdownInputWidget(
           items: belts,

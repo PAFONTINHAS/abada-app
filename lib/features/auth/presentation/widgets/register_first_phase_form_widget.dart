@@ -97,7 +97,7 @@ class RegisterFirstPhaseFormWidget extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    'Por que precisamos do seu CPF',
+                    'Por que precisamos do seu CPF?',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
