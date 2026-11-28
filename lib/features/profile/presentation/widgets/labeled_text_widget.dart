@@ -8,6 +8,7 @@ class LabeledTextField extends StatelessWidget {
   final IconData icon;
   final TextEditingController controller;
   final TextInputType keyboardType;
+  final bool readOnly;
 
   const LabeledTextField({
     super.key,
@@ -15,6 +16,7 @@ class LabeledTextField extends StatelessWidget {
     required this.icon,
     required this.controller,
     this.keyboardType = TextInputType.text,
+    this.readOnly = false,
   });
 
   @override
@@ -34,6 +36,7 @@ class LabeledTextField extends StatelessWidget {
         TextField(
           controller: controller,
           keyboardType: keyboardType,
+          readOnly: readOnly,
           decoration: InputDecoration(
             prefixIcon: Icon(icon, size: 20, color: Colors.black45),
             contentPadding: const EdgeInsets.symmetric(vertical: 14),

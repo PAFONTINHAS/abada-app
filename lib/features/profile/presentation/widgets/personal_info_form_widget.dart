@@ -36,6 +36,7 @@ class PersonalInfoForm extends StatelessWidget {
           label: 'Nome completo',
           icon: Icons.person_outline,
           controller: nameController,
+          readOnly: true,
         ),
         const SizedBox(height: 14),
         LabeledTextField(

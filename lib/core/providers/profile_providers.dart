@@ -16,6 +16,8 @@ import 'package:sistema_abada_capoeira/features/profile/presentation/controllers
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_form_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/request_status_controller.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/usecases/get_pending_profile_change_requests_usecase.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/pending_profile_change_requests_controller.dart';
 
 class ProfileProviders {
   ProfileProviders._();
@@ -26,14 +28,27 @@ class ProfileProviders {
     profileRemoteDatasource,
   );
 
-  static final UpdateProfileInfoUseCase updateProfileInfoUseCase = UpdateProfileInfoUseCase(profileRepository);
-  static final DeactivateAccountUseCase deactivateAccountUseCase = DeactivateAccountUseCase(profileRepository);
-  static final GetChangeRequestsUseCase getChangeRequestsUseCase = GetChangeRequestsUseCase(profileRepository);
-  static final UploadProfilePhotoUsecase uploadProfilePhotoUsecase = UploadProfilePhotoUsecase(profileRepository);
-  static final DecideChangeRequestUseCase decideChangeRequestUseCase = DecideChangeRequestUseCase(profileRepository);
-  static final GetGraduationHistoryUsecase getGraduationHistoryUsecase = GetGraduationHistoryUsecase(profileRepository);
-  static final GetCurrentUserProfileUsecase getCurrentUserProfileUsecase = GetCurrentUserProfileUsecase(profileRepository);
-  static final RequestBeltNicknameChangeUseCase requestBeltNicknameChangeUseCase = RequestBeltNicknameChangeUseCase(profileRepository);
+  static final UpdateProfileInfoUseCase updateProfileInfoUseCase =
+      UpdateProfileInfoUseCase(profileRepository);
+  static final DeactivateAccountUseCase deactivateAccountUseCase =
+      DeactivateAccountUseCase(profileRepository);
+  static final GetChangeRequestsUseCase getChangeRequestsUseCase =
+      GetChangeRequestsUseCase(profileRepository);
+  static final UploadProfilePhotoUsecase uploadProfilePhotoUsecase =
+      UploadProfilePhotoUsecase(profileRepository);
+  static final DecideChangeRequestUseCase decideChangeRequestUseCase =
+      DecideChangeRequestUseCase(profileRepository);
+  static final GetGraduationHistoryUsecase getGraduationHistoryUsecase =
+      GetGraduationHistoryUsecase(profileRepository);
+  static final GetCurrentUserProfileUsecase getCurrentUserProfileUsecase =
+      GetCurrentUserProfileUsecase(profileRepository);
+  static final RequestBeltNicknameChangeUseCase
+  requestBeltNicknameChangeUseCase = RequestBeltNicknameChangeUseCase(
+    profileRepository,
+  );
+  static final GetPendingProfileChangeRequestsUseCase
+  getPendingProfileChangeRequestsUseCase =
+      GetPendingProfileChangeRequestsUseCase(profileRepository);
 
   static final ProfileController profileController = ProfileController(
     getCurrentUserProfileUsecase,
@@ -43,13 +58,26 @@ class ProfileProviders {
     deactivateAccountUseCase,
   );
 
-  static final RequestStatusController requestStatusController = RequestStatusController(getChangeRequestsUseCase);
-  static final GraduationHistoryController graduationHistoryController = GraduationHistoryController(getGraduationHistoryUsecase);
+  static final RequestStatusController requestStatusController =
+      RequestStatusController(getChangeRequestsUseCase);
+  static final GraduationHistoryController graduationHistoryController =
+      GraduationHistoryController(getGraduationHistoryUsecase);
+  static final PendingProfileChangeRequestsController
+  pendingProfileChangeRequestsController =
+      PendingProfileChangeRequestsController(
+        getPendingRequestsUseCase: getPendingProfileChangeRequestsUseCase,
+        decideChangeRequestUseCase: decideChangeRequestUseCase,
+      );
 
   static List<SingleChildWidget> providers = [
     ChangeNotifierProvider(create: (_) => profileController),
     ChangeNotifierProvider(create: (_) => requestStatusController),
     ChangeNotifierProvider(create: (_) => graduationHistoryController),
-    ChangeNotifierProvider(create: (_) => ProfileFormController(profileController)),
+    ChangeNotifierProvider(
+      create: (_) => pendingProfileChangeRequestsController,
+    ),
+    ChangeNotifierProvider(
+      create: (_) => ProfileFormController(profileController),
+    ),
   ];
 }
