@@ -2,8 +2,7 @@ class AbadaBelts {
   AbadaBelts._();
   static final List<AbadaBelt> belts = const [
     // categoria: aluno
-    AbadaBelt(belt: "CRUA", category: "aluno", number: 0),
-    AbadaBelt(belt: "PONTA CURA AMARELA", category: "aluno", number: 1),
+    AbadaBelt(belt: "PONTA CRUA AMARELA", category: "aluno", number: 1),
     AbadaBelt(belt: "PONTA AMARELA", category: "aluno", number: 2),
     AbadaBelt(belt: "PONTA AMARELA LARANJA", category: "aluno", number: 3),
     AbadaBelt(belt: "PONTA LARANJA", category: "aluno", number: 4),

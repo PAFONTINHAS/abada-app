@@ -27,8 +27,8 @@ O **ABADÁ APP** foi projetado para resolver a fragmentação de informações n
 ## Como Executar o Projeto Localmente
 
   - ### Pré Requisitos
-    - **Flutter SDK**: `>= 3.22.0`
-    - **DART SDK**: `>= 3.4.0`
+    - **Flutter SDK**: `>= 3.50.1`
+    - **DART SDK**: `>= 3.14.0`
     - **GIT** configurado na sua máquina
     - **VSCode** (com as extensões **Flutter** e **Dart** instaladas) ou **Android Studio**
   
@@ -41,7 +41,13 @@ O **ABADÁ APP** foi projetado para resolver a fragmentação de informações n
       cd abada-app
     ```
   
-    - ### **Certifique-se de estar na branch correta para desenvolvimento**:
+    - ### **Certifique-se de estar na branch correta para produção**:
+     
+    ```
+      git checkout main
+    ```
+
+    - ### **Caso queira contribuir com o projeto, mude para a branch de desenvolvimento**:
      
     ```
       git checkout development
@@ -52,7 +58,7 @@ O **ABADÁ APP** foi projetado para resolver a fragmentação de informações n
       flutter pub get
     ```
 
-    - ### **Instale as dependências do projeto**:
+    - ### **Execute o projeto**:
     ```
       flutter run
     ```
