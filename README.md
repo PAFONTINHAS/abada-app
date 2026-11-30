@@ -31,6 +31,7 @@ O **ABADÁ APP** foi projetado para resolver a fragmentação de informações n
     - **DART SDK**: `>= 3.14.0`
     - **GIT** configurado na sua máquina
     - **VSCode** (com as extensões **Flutter** e **Dart** instaladas) ou **Android Studio**
+    - **Dispositivo Android** (Atualmente o projeto não funciona em dispositivos IOS)
   
   - ### Passos para Instalação
 
@@ -41,7 +42,7 @@ O **ABADÁ APP** foi projetado para resolver a fragmentação de informações n
       cd abada-app
     ```
   
-    - ### **Certifique-se de estar na branch correta para produção**:
+    - ### **Certifique-se de estar na branch correta de produção**:
      
     ```
       git checkout main
