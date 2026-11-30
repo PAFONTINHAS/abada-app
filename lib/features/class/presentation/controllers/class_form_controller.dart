@@ -28,7 +28,7 @@ class ClassFormController extends ChangeNotifier{
     _classForEdit = classEntity;
 
     classUnitController.text = classEntity.unitName;
-    locationController.text = classEntity.locationId;
+    locationController.text = classEntity.locationAddress;
 
     notifyListeners();
   }
@@ -86,13 +86,14 @@ class ClassFormController extends ChangeNotifier{
     );
   }
 
-  ClassEntity? buildUpdatedClassEntity(List<ScheduleEntity> scheduleList){
+  ClassEntity? buildUpdatedClassEntity(List<ScheduleEntity> scheduleList,  String locationId, String locationAddress){
 
     if(_classForEdit == null) return null;
 
     final updatedClass = _classForEdit!.copyWith(
       unitName: classUnitController.text,
-      locationId: locationController.text,
+      locationId: locationId,
+      locationAddress: locationAddress,
       schedule: List<ScheduleEntity>.from(scheduleList)
     );
 

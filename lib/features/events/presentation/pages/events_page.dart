@@ -11,7 +11,7 @@ import 'package:sistema_abada_capoeira/features/location/presentation/controller
 import 'package:sistema_abada_capoeira/features/events/presentation/widgets/events_interactive_map_widget.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/widgets/events_page_widgets/events_calendar_view_widget.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/widgets/events_page_widgets/events_page_view_toggle_button_widget.dart';
-import 'package:sistema_abada_capoeira/features/events/presentation/widgets/events_page_widgets/management_events_actions_section_widget.dart';
+import 'package:sistema_abada_capoeira/features/events/presentation/widgets/events_page_widgets/events_actions_section_widget.dart';
 // import 'package:sistema_abada_capoeira/core/utils/region_mapper.dart';
 
 class EventsPage extends StatefulWidget {
@@ -70,10 +70,8 @@ class _EventsPageState extends State<EventsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (!userRole.isStudent) ...[
-              const ManagementEventsActionsSectionWidget(),
-              const SizedBox(height: 20),
-            ],
+            const EventsActionsSectionWidget(),
+            const SizedBox(height: 20),
             
             CustomTextInput(
               hintText: "Buscar por evento ou cidade...",

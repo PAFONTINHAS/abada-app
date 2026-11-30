@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
 import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
+import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/home_page_controller.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/models/auth_status.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/models/register_phase.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/widgets/form_button_widget.dart';
@@ -57,7 +58,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
               if(registerPhase == RegisterPhase.firstPhase) RegisterFirstPhaseFormWidget(),
 
               if(registerPhase == RegisterPhase.secondPhase) RegisterSecondPhaseFormWidget(),
-
+              
               SizedBox(height: 20),
 
               if(registerPhase == RegisterPhase.secondPhase) SizedBox(height: 40),
@@ -77,10 +78,12 @@ class _RegisterWidgetState extends State<RegisterWidget> {
 
                   if(success){
 
+
                     authController.setAuthStatus(AuthStatus.initializing);
 
                     AppMessageHandler.showSuccess(context, "Conta criada com sucesso! Redirecionando...");
 
+                    context.read<HomePageController>().setIsLogin(true);
                     return;
                   }
 

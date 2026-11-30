@@ -8,10 +8,12 @@ class RegisterUserUsecaseValidator {
 
   static String? validateEmptyness(UserRegistrationParams userRegistrationParams){
 
+    if(userRegistrationParams.fullName.isEmpty) return 'Campo de nome não pode ser vazio';
     if(userRegistrationParams.email.isEmpty) return 'Campo de email não pode ser vazio';
+    if(userRegistrationParams.cpf.isEmpty) return 'Campo de cpf não pode ser vazio';
+    if(userRegistrationParams.belt.isEmpty) return 'Campo de corda não pode ser vazio';
     if(userRegistrationParams.password.isEmpty) return 'Campo de senha não pode ser vazio';
     if(userRegistrationParams.nickname.isEmpty) return 'Campo de apelido não pode ser vazio';
-    if(userRegistrationParams.fullName.isEmpty) return 'Campo de nome não pode ser vazio';
     if(userRegistrationParams.confirmPassword.isEmpty) return 'Campo de senha não pode ser vazio';
     if(userRegistrationParams.professorId.isEmpty) return 'Campo de professor não pode ser vazio';
     if(userRegistrationParams.belt.isEmpty) return 'Campo de corda não pode ser vazio';
@@ -22,7 +24,7 @@ class RegisterUserUsecaseValidator {
     return null;
   }
 
-  static String? validatePasswords(UserRegistrationParams userRegistrationParams){
+static String? validatePasswords(UserRegistrationParams userRegistrationParams){
 
     if(userRegistrationParams.password != userRegistrationParams.confirmPassword) return "Senhas não coincidem";
 

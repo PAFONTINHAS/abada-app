@@ -25,7 +25,7 @@ class ClassFormPageAddressFieldWidget extends StatelessWidget {
           hintText: "Digite para buscar o endereço...",
           controller: formController.locationController,
           prefixIcon: const Icon(Icons.location_on_outlined),
-          maxLines: 2,
+          maxLines: 3,
           onChanged: (value) {
             formController.setLocationController(value);
             // Dispara a busca no Photon via API

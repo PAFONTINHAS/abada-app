@@ -17,12 +17,20 @@ class RouteController {
     context.go("/dashboard");
   }
 
+
   static void redirectToStudentClassPage({
     required BuildContext context,
     required ClassEntity classEntity,
+    RedirectionMethod redirectionMethod = RedirectionMethod.PUSH
   }) {
+
+    if(redirectionMethod.isPushReplacementeMethod){
+      return context.pushReplacement('/classes/class', extra: classEntity);
+    }
+
     context.go("/classes/class", extra: classEntity);
   }
+
 
   static void redirectoToClassesEntryRequestsPage({
     required BuildContext context,
@@ -43,13 +51,6 @@ class RouteController {
     required ClassEntity classEntity,
   }) {
     context.push('/classes/edit', extra: classEntity);
-  }
-
-  static void pushReplacementClassPage({
-    required BuildContext context,
-    required ClassEntity classEntity,
-  }) {
-    context.pushReplacement('/classes/class', extra: classEntity);
   }
 
   static void redirectToMigrateClassPage({
@@ -91,10 +92,18 @@ class RouteController {
     context.push('/events/created_events');
   }
 
-  static void redirectToGraduationHistoryPage({required BuildContext context}){
-    context.push('classes/graduation_history');
+  static void redirectToEventsPage({required BuildContext context}){
+    context.go('/events');
   }
 
+  static void redirectToEventsSubscriptionsPage({required BuildContext context}){
+    context.go('/events/subscriptions');
+  }
+
+
+  static void redirectToGraduationHistoryPage({required BuildContext context}) {
+    context.push('classes/graduation_history');
+  }
 
   static void redirectoToEventCancellationPage({required BuildContext context, required EventEntity event}){
     context.push('/events/cancel', extra: event);
@@ -139,7 +148,10 @@ class RouteController {
     context.push('/events/event_details/minor_subscription', extra: event);
   }
 
-  static void redirectToEventRegistrantsListPage({required BuildContext context, required EventEntity event}){
+  static void redirectToEventRegistrantsListPage({
+    required BuildContext context,
+    required EventEntity event,
+  }) {
     context.push('/events/event_details/registrants_list', extra: event);
   }
 
@@ -163,4 +175,9 @@ class RouteController {
 
     context.push('/events/event_details/subscription_receipt', extra: extras);
   }
+
+  static void redirectToNewsPage({required BuildContext context}){
+    context.go('/news');
+  }
+
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sistema_abada_capoeira/core/services/location_service/location_service.dart';
 import 'package:sistema_abada_capoeira/core/services/location_service/place_suggestion.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/features/location/domain/entities/location_entity.dart';
 import 'package:sistema_abada_capoeira/features/location/domain/usecases/save_class_location_usecase.dart';
 
@@ -32,6 +33,12 @@ class CreateLocationController extends ChangeNotifier{
 
   TextEditingController _fullAddress = TextEditingController();
   TextEditingController get fullAddress => _fullAddress;
+
+  void setFullAddress(String address){
+    _fullAddress.text = address;
+    notifyListeners();
+
+  }
 
   String? _selectedLocationId;
   String? get selectedLocationId => _selectedLocationId; 
@@ -82,12 +89,17 @@ class CreateLocationController extends ChangeNotifier{
 
   void selectSuggestion(PlaceSuggestion suggestion){
 
+    LoggingService.displayInfo("Selecionando endereço");
+
     _selectedSuggestion = suggestion;
     _suggestions = [];
 
     if(_selectedSuggestion != null){
       _fullAddress.text = _selectedSuggestion!.fullAddress;
     }
+
+    LoggingService.displayInfo("Endereço selecionado: ${_selectedLocationAddress}");
+
     notifyListeners();
   }
 
@@ -109,6 +121,8 @@ class CreateLocationController extends ChangeNotifier{
       return false;
     }
 
+    LoggingService.displayInfo("Salvando localização");
+
     _state = LocationFormState.loading;
     _errorMessage = null;
     notifyListeners();
@@ -129,12 +143,11 @@ class CreateLocationController extends ChangeNotifier{
 
     return result.fold((failure){
       _state = LocationFormState.error;
+
       _errorMessage = failure.message;
       return false;
     }, (location){
 
-      _selectedSuggestion = null;
-      _state = LocationFormState.success;
       _selectedLocationId = location.id;
       _selectedLocationAddress = location.address;
       notifyListeners();
