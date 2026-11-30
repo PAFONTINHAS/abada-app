@@ -10,6 +10,7 @@ class UserEntityModel extends UserRegistrationEntity {
     required super.belt,
     required super.nickname,
     required super.professor,
+    required super.cpf,
     super.userRole,
     super.isActive = true,
   });
@@ -24,6 +25,7 @@ class UserEntityModel extends UserRegistrationEntity {
     return UserEntityModel(
       uid: doc.id,
       fullName: data['fullName'],
+      cpf: data['cpf'] ?? "",
       email: data['email'],
       phone: data['phone'],
       belt: data['belt'],

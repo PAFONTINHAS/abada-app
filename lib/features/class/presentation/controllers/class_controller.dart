@@ -81,6 +81,8 @@ class ClassController extends ChangeNotifier {
 
   Future<bool> updateClass(ClassEntity classEntity) async{
 
+    LoggingService.displayInfo("Atualizando turma");
+
     _isLoading = true;
     _errorMessage = null;
 

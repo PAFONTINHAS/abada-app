@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
 
 class BottomNavigationPage extends StatelessWidget {
   const BottomNavigationPage({super.key, required this.navigationShell});
@@ -9,6 +12,13 @@ class BottomNavigationPage extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
+
+    final controller = context.read<ProfileController>();
+
+    final userRole = controller.userProfile.role;
+
+    final isUnvalidatedUser = userRole.isUnvalidatedUser;
+
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
@@ -16,6 +26,11 @@ class BottomNavigationPage extends StatelessWidget {
         // Aplica a cor do seu projeto no indicador da aba ativa
         indicatorColor: ColorConstants.indigoColor.withOpacity(0.2), 
         onDestinationSelected: (index) {
+
+          if(isUnvalidatedUser && index == 1) return;
+
+          if(isUnvalidatedUser && index == 2) return;
+
           navigationShell.goBranch(
             index, 
             initialLocation: index == navigationShell.currentIndex
@@ -31,11 +46,13 @@ class BottomNavigationPage extends StatelessWidget {
             icon: const Icon(Icons.group_outlined),
             selectedIcon: Icon(Icons.group, color: ColorConstants.indigoColor),
             label: "Turmas",
+            enabled: !isUnvalidatedUser,
           ),
           NavigationDestination(
             icon: const Icon(Icons.event_outlined),
             selectedIcon: Icon(Icons.event, color: ColorConstants.indigoColor),
             label: "Eventos",
+            enabled: !isUnvalidatedUser,
           ),
 
           NavigationDestination(

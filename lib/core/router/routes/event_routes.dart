@@ -13,6 +13,7 @@ import 'package:sistema_abada_capoeira/features/events/presentation/pages/event_
 import 'package:sistema_abada_capoeira/features/events/presentation/pages/event_registrants_list_page.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/pages/pending_event_requests_page.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/pages/event_minor_subscription_page.dart';
+import 'package:sistema_abada_capoeira/features/events/presentation/pages/subscriptions_page.dart';
 
 class EventRoutes {
   EventRoutes._();
@@ -46,7 +47,14 @@ class EventRoutes {
           );
         },
       ),
-
+      
+      GoRoute(
+        path: 'subscriptions',
+        builder: (context, state) {
+          return const SubscriptionsPage();
+        },
+      ),
+      
       GoRoute(
         path: 'cancel',
         builder: (context, state) {

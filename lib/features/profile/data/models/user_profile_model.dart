@@ -10,6 +10,7 @@ class UserProfileModel extends UserProfileEntity {
   const UserProfileModel({
     required super.uid,
     required super.role,
+    required super.cpf,
     required super.tusca,
     required super.email,
     required super.fullName,
@@ -27,6 +28,7 @@ class UserProfileModel extends UserProfileEntity {
   factory UserProfileModel.fromEntity(UserProfileEntity profile) {
 
     return UserProfileModel(
+      cpf: profile.cpf,
       uid: profile.uid,
       role: profile.role,
       city: profile.city,
@@ -58,6 +60,7 @@ class UserProfileModel extends UserProfileEntity {
       photoUrl: data['photoUrl'],
       nickname: data['nickname'] ?? '',
       fullName: data['fullName'] ?? '',
+      cpf: data['cpf'] ?? '',
       city: data['city'] ?? data['cidade'] ?? '',
       phoneNumber: data['phoneNumber'] ?? data['phone'] ?? '',
       state: data['uf'] ?? data['state'] ?? data['estado'] ?? '',
@@ -71,6 +74,7 @@ class UserProfileModel extends UserProfileEntity {
   Map<String, dynamic> toMap() {
 
     return {
+      'cpf': cpf,
       'nickname': nickname,
       'fullName': fullName,
       'email': email,

@@ -53,47 +53,54 @@ class ProfilePage extends StatelessWidget {
               phoneNumber: profile.phoneNumber,
             ),
             const SizedBox(height: 16),
+
             const ChangeRequestStatusWidget(),
+
             const SizedBox(height: 16),
+
             CurrentBeltCardWidget(
               currentBeltName: profile.currentBelt,
-              onViewHistory: () => RouteController.redirectToGraduationHistoryPage(context: context),
+              onViewHistory: () =>
+                  RouteController.redirectToGraduationHistoryPage(
+                    context: context,
+                  ),
             ),
             const SizedBox(height: 16),
-            
-            if(profile.tusca.isApplicableTusca)
-              TuscaSealCardWidget(
-                tuscaEntity: profile.tusca,
-                onDownloadReceipt: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) => TuscaReceiptDialog(profile: profile),
-                  );
-                },
-              ),
 
-            const SizedBox(height: 20),
-            QuickActionsSectionWidget(
-              onRequestExemption: () {
-                context.push('/fee-exemption/request');
-              },
-              onPayFee: () {
-                // TODO: Navegar para Pagar taxa (RF14)
-              },
-            ),
-            const SizedBox(height: 24),
+            // if (profile.tusca.isApplicableTusca)
+            //   TuscaSealCardWidget(
+            //     tuscaEntity: profile.tusca,
+            //     onDownloadReceipt: () {
+            //       showDialog(
+            //         context: context,
+            //         builder: (context) => TuscaReceiptDialog(profile: profile),
+            //       );
+            //     },
+            //   ),
+
+            // const SizedBox(height: 20),
+            // QuickActionsSectionWidget(
+            //   onRequestExemption: () {
+            //     context.push('/fee-exemption/request');
+            //   },
+            //   onPayFee: () {
+            //     // TODO: Navegar para Pagar taxa (RF14)
+            //   },
+            // ),
+            // const SizedBox(height: 24),
+
+
             ProfileActionButtonWidget(
               label: 'Sair da Conta',
               isLoading: false,
               icon: Icons.logout,
               backgroundColor: Colors.red,
               onPressed: () async {
-
                 final authController = context.read<AuthController>();
 
                 ControllersUtils.cleanControllers(context);
 
-                final success = await authController.logoutUser();  
+                final success = await authController.logoutUser();
 
                 if (success && context.mounted) {
                   AppMessageHandler.showSuccess(
