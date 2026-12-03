@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
 import 'package:sistema_abada_capoeira/core/router/route_controller.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/core/utils/controllers_utils.dart';
 import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/tusca_entity.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
 import 'package:sistema_abada_capoeira/features/auth/domain/extensions/user_role_extension.dart';
-import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/info_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/personal_info_widget.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/profile_header_widget.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/settings_page_switch_list_tile.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/tusca_seal_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/current_belt_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/edit_profile_button_widget.dart';
@@ -26,6 +30,7 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     final controller = context.watch<ProfileController>();
     final profile = controller.userProfile;
 
@@ -34,7 +39,6 @@ class ProfilePage extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -44,7 +48,6 @@ class ProfilePage extends StatelessWidget {
             ProfileHeaderWidget(
               userName: profile.displayName,
               roleLabel: UserRoleExtension.convertToUIText(profile.role),
-              cityLabel: _cityLabel(profile),
               photoUrl: profile.photoUrl ?? '',
             ),
             const SizedBox(height: 20),
@@ -55,16 +58,59 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
+
+            Selector<ProfileController, UserProfileEntity>(
+              selector: (_, controller) => controller.userProfile,
+              builder: (context, userProfile, child) {
+
+                bool displaySensitiveData = userProfile.displaySensitiveData ?? false;
+
+                return InfoCardWidget(
+                  children: [
+                    SwitchListTile(
+                      title: const Text(
+                        'Anonimizar dados na turma',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        'Oculta suas informações pessoais na lista de alunos da turma.',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      value: !displaySensitiveData, 
+                      activeThumbColor: ColorConstants.indigoColor,
+                      onChanged: (bool value) async {
+
+                        final success = await controller.updateDisplaySensitiveData(!value);
+
+                        if(!context.mounted) return;
+
+                        if(!success){
+                          return AppMessageHandler.showError(context, "Erro ao atualizar privacidade");
+                        }
+
+                        AppMessageHandler.showSuccess(context, "Privacidade atualizada com sucesso!");
+
+                      },
+                    ),
+                  ],
+                );
+              },
+            ),
+
+
+
+
+
             const ChangeRequestStatusWidget(),
 
             const SizedBox(height: 16),
 
             CurrentBeltCardWidget(
               currentBeltName: profile.currentBelt,
-              onViewHistory: () =>
-                  RouteController.redirectToGraduationHistoryPage(
-                    context: context,
-                  ),
+              onViewHistory: () => RouteController.redirectToGraduationHistoryPage(context: context),
             ),
             const SizedBox(height: 16),
 
@@ -116,12 +162,6 @@ class ProfilePage extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _cityLabel(UserProfileEntity profile) {
-    if (profile.city.isEmpty) return profile.state;
-    if (profile.state.isEmpty) return profile.city;
-    return '${profile.city} - ${profile.state}';
   }
 
   AppBar _buildAppBar(BuildContext context) {

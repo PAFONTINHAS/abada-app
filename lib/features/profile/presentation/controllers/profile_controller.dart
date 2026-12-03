@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/update_info_usecase.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/usecases/deactivate_account_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/upload_profile_photo_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/get_current_user_profile_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/request_belt_nickname_change_usecase.dart';
-import 'package:sistema_abada_capoeira/features/profile/domain/usecases/deactivate_account_usecase.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/usecases/update_display_sensitive_data_usecase.dart';
 
 enum ProfileLoadStatus { loading, loaded, error }
 
@@ -14,6 +15,7 @@ class ProfileController extends ChangeNotifier {
   final GetCurrentUserProfileUsecase _getCurrentUserProfileUsecase;
   final RequestBeltNicknameChangeUseCase _requestBeltNicknameChangeUseCase;
   final DeactivateAccountUseCase _deactivateAccountUseCase;
+  final UpdateDisplaySensitiveDataUsecase _updateDisplaySensitiveDataUsecase;
 
   ProfileController(
     this._getCurrentUserProfileUsecase,
@@ -21,6 +23,7 @@ class ProfileController extends ChangeNotifier {
     this._uploadProfilePhotoUsecase,
     this._requestBeltNicknameChangeUseCase,
     this._deactivateAccountUseCase,
+    this._updateDisplaySensitiveDataUsecase
   );
 
   ProfileLoadStatus status = ProfileLoadStatus.loading;
@@ -50,6 +53,25 @@ class ProfileController extends ChangeNotifier {
     );
 
     notifyListeners();
+  }
+
+  Future<bool> updateDisplaySensitiveData(bool displaySensitiveData) async{
+
+    final result = await _updateDisplaySensitiveDataUsecase.call(_userProfile, displaySensitiveData);
+
+    final success = result.fold((failure){
+      errorMessage = failure.message;
+
+      return false;
+    }, (_){
+
+      _userProfile = userProfile.copyWith(displaySensitiveData: displaySensitiveData);
+      return true;
+    });
+
+    notifyListeners();
+
+    return success;
   }
 
   Future<bool> updatePersonalInfo({

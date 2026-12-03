@@ -9,10 +9,17 @@ import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widge
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/waiting_info_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/pending_status_badge_widget.dart';
 
-class WaitingPage extends StatelessWidget {
+
+class WaitingPage extends StatefulWidget {
   const WaitingPage({super.key});
 
   @override
+  State<WaitingPage> createState() => _WaitingPageState();
+}
+
+class _WaitingPageState extends State<WaitingPage> {
+
+ @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,

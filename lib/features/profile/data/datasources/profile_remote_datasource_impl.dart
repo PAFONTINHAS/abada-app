@@ -19,7 +19,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   final FirebaseFunctions functions = FirebaseFunctions.instance;
   
 
-    @override
+  @override
   Future<Either<Failure, UserProfileEntity>> fetchUserProfile(String userId) async {
     try {
       final document = await firestore.collection(DBCollections.usersCollection).doc(userId).get();

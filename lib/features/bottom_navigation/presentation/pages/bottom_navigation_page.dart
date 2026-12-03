@@ -2,16 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
+import 'package:sistema_abada_capoeira/features/bottom_navigation/presentation/controller/bottom_navigation_page_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
 
-class BottomNavigationPage extends StatelessWidget {
+
+class BottomNavigationPage extends StatefulWidget {
   const BottomNavigationPage({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
+
+  @override
+  State<BottomNavigationPage> createState() => _BottomNavigationPageState();
+}
+
+class _BottomNavigationPageState extends State<BottomNavigationPage> {
   
   @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final dashboardController = context.read<BottomNavigationPageController>();
+
+      await dashboardController.checkForPrivacySetting(context);
+    });
+  }
+
+ @override
   Widget build(BuildContext context) {
+  StatefulNavigationShell navigationShell = widget.navigationShell;
 
     final controller = context.read<ProfileController>();
 
@@ -70,3 +90,4 @@ class BottomNavigationPage extends StatelessWidget {
     );
   }
 }
+
