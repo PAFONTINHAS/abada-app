@@ -24,7 +24,7 @@ class MembershipRequestsPage extends StatelessWidget {
         elevation: 0,
         titleSpacing: 16,
         title: const Text(
-          'Todas as solicitações de entrada',
+          'Solicitações',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,

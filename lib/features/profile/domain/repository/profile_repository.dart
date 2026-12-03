@@ -8,18 +8,28 @@ import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_pro
 abstract class ProfileRepository {
   Future<Either<Failure, UserProfileEntity>> fetchUserProfile(String userId);
 
-  Future<Either<Failure, UserProfileEntity>> updateUserEntity(UserProfileEntity profile);
+  Future<Either<Failure, UserProfileEntity>> updateUserEntity(
+    UserProfileEntity profile,
+  );
 
   Future<Either<Failure, void>> createChangeRequest(
     ProfileChangeRequestEntity request,
   );
 
-  Future<Either<Failure, String>> uploadProfilePhoto(String userId, Uint8List imageBytes);
+  Future<Either<Failure, String>> uploadProfilePhoto(
+    String userId,
+    Uint8List imageBytes,
+  );
 
-  Future<Either<Failure, List<ProfileChangeRequestEntity>>> getMyChangeRequests();
+  Future<Either<Failure, List<ProfileChangeRequestEntity>>>
+  getMyChangeRequests();
 
   Future<Either<Failure, bool>> checkPendingChangeRequests(String userId);
-  Future<Either<Failure, List<GraduationHistoryEntity>>> getGraduationHistory(String userId);
+  Future<Either<Failure, List<ProfileChangeRequestEntity>>>
+  getPendingChangeRequests();
+  Future<Either<Failure, List<GraduationHistoryEntity>>> getGraduationHistory(
+    String userId,
+  );
 
   Future<Either<Failure, void>> updateChangeRequest({
     required ProfileChangeRequestEntity request,

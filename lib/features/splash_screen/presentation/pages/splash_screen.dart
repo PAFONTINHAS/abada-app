@@ -14,7 +14,7 @@ import 'package:sistema_abada_capoeira/features/events/presentation/controllers/
 import 'package:sistema_abada_capoeira/features/events/presentation/controllers/user_event_subscription_controller.dart';
 import 'package:sistema_abada_capoeira/features/splash_screen/presentation/controllers/data_loading_controller.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/controllers/membership_validation_controller.dart';
-
+import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/pending_profile_change_requests_controller.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -24,9 +24,8 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
-  void initState(){
+  void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -34,62 +33,94 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 
-
-  Future<void> _prepareUserApp() async{
-
+  Future<void> _prepareUserApp() async {
     final AuthController authController = context.read<AuthController>();
     final ClassController classController = context.read<ClassController>();
     final EventsController eventsController = context.read<EventsController>();
-    final ProfileController profileController = context.read<ProfileController>();
-    final LocationController locationController = context.read<LocationController>();
-    final DataLoadingController dataLoadingController = context.read<DataLoadingController>();
-    final EventRequestsController eventRequestsController = context.read<EventRequestsController>();
-    final UserEventSubscriptionController eventSubscriptionController = context.read<UserEventSubscriptionController>();
-    final MembershipValidationController membershipValidationController = context.read<MembershipValidationController>();
+    final ProfileController profileController = context
+        .read<ProfileController>();
+    final LocationController locationController = context
+        .read<LocationController>();
+    final DataLoadingController dataLoadingController = context
+        .read<DataLoadingController>();
+    final EventRequestsController eventRequestsController = context
+        .read<EventRequestsController>();
+    final UserEventSubscriptionController eventSubscriptionController = context
+        .read<UserEventSubscriptionController>();
+    final MembershipValidationController membershipValidationController =
+        context.read<MembershipValidationController>();
+    final PendingProfileChangeRequestsController
+    pendingProfileChangeRequestsController = context
+        .read<PendingProfileChangeRequestsController>();
 
     final User? user = authController.user;
 
-    if(user == null){
+    if (user == null) {
       throw Exception("Usuário não autenticado");
     }
 
-
     LoggingService.displayEntityId("Id do usuário: ${user.uid}");
 
-    try{ 
-
-
-      await dataLoadingController.fetchUserData(authController, profileController);
-      await dataLoadingController.fetchAttendedClasses(classController, profileController);
+    try {
+      await dataLoadingController.fetchUserData(
+        authController,
+        profileController,
+      );
+      await dataLoadingController.fetchAttendedClasses(
+        classController,
+        profileController,
+      );
 
       final userRole = profileController.userProfile.role;
-   
+
       dataLoadingController.fetchUserLocation(locationController);
 
       await Future.wait([
-        dataLoadingController.fetchEvents(eventsController, eventSubscriptionController, user.uid),
-        if(userRole != UserRole.student) dataLoadingController.fetchLecturedClasses(classController, profileController),
-        if(userRole != UserRole.student) dataLoadingController.fetchClassEntryRequests(membershipValidationController, profileController),
-        if(userRole == UserRole.coordinator) dataLoadingController.fetchEventCreationRequests(eventRequestsController)
+        dataLoadingController.fetchEvents(
+          eventsController,
+          eventSubscriptionController,
+          user.uid,
+        ),
+        if (userRole != UserRole.student)
+          dataLoadingController.fetchLecturedClasses(
+            classController,
+            profileController,
+          ),
+        if (userRole != UserRole.student)
+          dataLoadingController.fetchClassEntryRequests(
+            membershipValidationController,
+            profileController,
+          ),
+        if (userRole == UserRole.professor || userRole == UserRole.coordinator)
+          dataLoadingController.fetchPendingProfileChangeRequests(
+            pendingProfileChangeRequestsController,
+          ),
+        if (userRole == UserRole.coordinator)
+          dataLoadingController.fetchEventCreationRequests(
+            eventRequestsController,
+          ),
       ]);
 
-      if(userRole == UserRole.unknown) throw Exception("Papel de Usuário não reconhecido");
+      if (userRole == UserRole.unknown) {
+        throw Exception("Papel de Usuário não reconhecido");
+      }
 
       await dataLoadingController.finishSplash(authController, userRole);
+    } catch (error, stack) {
+      LoggingService.displayError(
+        "Erro na inicialização do dispositivo. Saindo da conta...",
+        error: error,
+        stack: stack,
+      );
 
-    }catch(error, stack){
-
-      LoggingService.displayError( "Erro na inicialização do dispositivo. Saindo da conta...", error: error, stack: stack,);
-      
-
-      if(mounted){
-
-        AppMessageHandler.showError(context, "Erro na inicialização do dispositivo. Saindo da conta...");
-
+      if (mounted) {
+        AppMessageHandler.showError(
+          context,
+          "Erro na inicialização do dispositivo. Saindo da conta...",
+        );
       }
-      
-      await authController.logoutUser();
 
+      await authController.logoutUser();
     }
   }
 
@@ -102,7 +133,6 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-
               AppSpacing.gapV40,
 
               AnimatedSwitcher(
@@ -113,13 +143,13 @@ class _SplashScreenState extends State<SplashScreen> {
 
                 child: Selector<DataLoadingController, String>(
                   selector: (_, controller) => controller.progressText,
-                  builder: (context, value, child){
+                  builder: (context, value, child) {
                     return Text(
                       value,
                       key: ValueKey<String>(value),
                       textAlign: TextAlign.center,
                     );
-                  } 
+                  },
                 ),
               ),
 
@@ -127,31 +157,29 @@ class _SplashScreenState extends State<SplashScreen> {
 
               Selector<DataLoadingController, double>(
                 selector: (_, controller) => controller.progress,
-                builder: (context, value, child){
-                  return    ClipRRect(
+                builder: (context, value, child) {
+                  return ClipRRect(
                     borderRadius: BorderRadius.circular(10),
                     child: LinearProgressIndicator(
                       value: value,
                       backgroundColor: Colors.grey[200],
-                      valueColor: const AlwaysStoppedAnimation<Color>(Colors.green),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        Colors.green,
+                      ),
                       minHeight: 10,
                     ),
                   );
- 
-                } 
+                },
               ),
 
               AppSpacing.gapV16,
 
               Selector<DataLoadingController, double>(
                 selector: (_, controller) => controller.progress,
-                builder: (context, value, child){
-                  return Text( 
-                    "${(value * 100).toInt()}%",
-                  );
-                } 
+                builder: (context, value, child) {
+                  return Text("${(value * 100).toInt()}%");
+                },
               ),
-
             ],
           ),
         ),

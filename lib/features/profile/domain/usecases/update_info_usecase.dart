@@ -14,8 +14,9 @@ class UpdateProfileInfoUseCase {
     required String fullName,
     required String email,
     required String phoneNumber,
+    String? nickname,
+    String? currentBelt,
   }) async {
-
     if (!InfoProfileValidator.isValidFullName(fullName)) {
       return const Left(ValidationFailure('Invalid full name'));
     }
@@ -31,10 +32,11 @@ class UpdateProfileInfoUseCase {
     final updatedUserEntity = userProfileEntity.copyWith(
       fullName: fullName,
       email: email,
-      phoneNumber: phoneNumber
+      phoneNumber: phoneNumber,
+      nickname: nickname,
+      currentBelt: currentBelt,
     );
 
     return await repository.updateUserEntity(updatedUserEntity);
-
   }
 }

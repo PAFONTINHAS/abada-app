@@ -10,46 +10,50 @@ import 'package:sistema_abada_capoeira/core/errors/failure.dart';
 import '../../domain/entities/profile_change_request_entity.dart';
 import 'package:sistema_abada_capoeira/core/errors/exception_handler.dart';
 
-
 class ProfileRepositoryImpl implements ProfileRepository {
   final ProfileRemoteDatasource profileRemoteDatasource;
 
   ProfileRepositoryImpl(this.profileRemoteDatasource);
 
   @override
-  Future<Either<Failure, UserProfileEntity>> fetchUserProfile(String userId) async {
-
+  Future<Either<Failure, UserProfileEntity>> fetchUserProfile(
+    String userId,
+  ) async {
     return await profileRemoteDatasource.fetchUserProfile(userId);
   }
 
   @override
-  Future<Either<Failure, UserProfileEntity>> updateUserEntity(UserProfileEntity profile) async {
-
+  Future<Either<Failure, UserProfileEntity>> updateUserEntity(
+    UserProfileEntity profile,
+  ) async {
     return await profileRemoteDatasource.updateUserEntity(profile);
   }
 
-  @override 
-  Future<Either<Failure, bool>> checkPendingChangeRequests(String userId) async{
-
+  @override
+  Future<Either<Failure, bool>> checkPendingChangeRequests(
+    String userId,
+  ) async {
     return await profileRemoteDatasource.hasPendingChangeRequest(userId);
-
   }
 
   @override
-  Future<Either<Failure, void>> createChangeRequest(ProfileChangeRequestEntity request) async {
-
+  Future<Either<Failure, void>> createChangeRequest(
+    ProfileChangeRequestEntity request,
+  ) async {
     return await profileRemoteDatasource.createChangeRequest(request);
   }
 
   @override
-  Future<Either<Failure, String>> uploadProfilePhoto(String userId, Uint8List imageBytes) async {
-
+  Future<Either<Failure, String>> uploadProfilePhoto(
+    String userId,
+    Uint8List imageBytes,
+  ) async {
     return await profileRemoteDatasource.uploadProfilePhoto(userId, imageBytes);
   }
 
   @override
-  Future<Either<Failure, List<ProfileChangeRequestEntity>>> getMyChangeRequests() async {
-
+  Future<Either<Failure, List<ProfileChangeRequestEntity>>>
+  getMyChangeRequests() async {
     try {
       final result = await profileRemoteDatasource.fetchChangeRequests(
         userId: FirebaseAuth.instance.currentUser!.uid,
@@ -67,10 +71,32 @@ class ProfileRepositoryImpl implements ProfileRepository {
     }
   }
 
-  Future<Either<Failure, List<GraduationHistoryEntity>>> getGraduationHistory(String userId) async {
+  @override
+  Future<Either<Failure, List<GraduationHistoryEntity>>> getGraduationHistory(
+    String userId,
+  ) async {
     return profileRemoteDatasource.getGraduationHistory(userId);
   }
 
+  @override
+  Future<Either<Failure, List<ProfileChangeRequestEntity>>>
+  getPendingChangeRequests() async {
+    try {
+      final result = await profileRemoteDatasource.fetchChangeRequests(
+        userId: '',
+        pendingOnly: true,
+      );
+      return result.fold(
+        (failure) => Left(failure),
+        (requests) => Right(requests),
+      );
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: 'getPendingChangeRequests',
+      );
+    }
+  }
 
   @override
   Future<Either<Failure, void>> updateChangeRequest({

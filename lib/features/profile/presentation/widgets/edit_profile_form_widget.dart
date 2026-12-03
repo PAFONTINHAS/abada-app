@@ -28,31 +28,51 @@ class EditProfileFormWidget extends StatelessWidget {
           phoneController: controller.phoneController,
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Solicitar alteração de apelido ou corda',
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        LabeledTextField(
-          label: 'Novo apelido',
-          icon: Icons.badge_outlined,
-          controller: controller.nicknameController,
-        ),
-        const SizedBox(height: 14),
-        LabeledTextField(
-          label: 'Nova corda',
-          icon: Icons.emoji_events_outlined,
-          controller: controller.beltController,
-        ),
-        const SizedBox(height: 12),
-        Selector<ProfileFormController, bool>(
-          selector: (_, controller) => controller.isSaving,
-          builder: (_, isSaving, _) => ProfileActionButtonWidget(
-            label: 'Solicitar alteração',
-            isLoading: isSaving,
-            onPressed: onRequestChange,
+        if (controller.canEditBeltAndNicknameDirectly) ...[
+          const Text(
+            'Apelido e corda',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
           ),
-        ),
+          const SizedBox(height: 12),
+          LabeledTextField(
+            label: 'Apelido',
+            icon: Icons.badge_outlined,
+            controller: controller.nicknameController,
+          ),
+          const SizedBox(height: 14),
+          LabeledTextField(
+            label: 'Corda',
+            icon: Icons.emoji_events_outlined,
+            controller: controller.beltController,
+          ),
+        ] else ...[
+          const Text(
+            'Solicitar alteração de apelido ou corda',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          LabeledTextField(
+            label: 'Novo apelido',
+            icon: Icons.badge_outlined,
+            controller: controller.nicknameController,
+          ),
+          const SizedBox(height: 14),
+          LabeledTextField(
+            label: 'Nova corda',
+            icon: Icons.emoji_events_outlined,
+            controller: controller.beltController,
+          ),
+          const SizedBox(height: 12),
+          Selector<ProfileFormController, bool>(
+            selector: (_, profileFormController) =>
+                profileFormController.isSaving,
+            builder: (_, isSaving, _) => ProfileActionButtonWidget(
+              label: 'Solicitar alteração',
+              isLoading: isSaving,
+              onPressed: onRequestChange,
+            ),
+          ),
+        ],
         const SizedBox(height: 32),
         Selector<ProfileFormController, bool>(
           selector: (_, controller) => controller.isSaving,

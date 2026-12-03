@@ -10,8 +10,8 @@ class ClassEntryRequestsButtonWidget extends StatelessWidget {
   final VoidCallback onPressed;
   @override
   Widget build(BuildContext context) {
-
-    final MembershipValidationController membershipValidationController = context.read<MembershipValidationController>();
+    final MembershipValidationController membershipValidationController =
+        context.read<MembershipValidationController>();
 
     return Stack(
       children: [
@@ -25,7 +25,7 @@ class ClassEntryRequestsButtonWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Solicitações de entrada',
+                  'Solicitações',
                   style: TextStyle(
                     color: ColorConstants.whiteColor,
                     fontSize: 15,
