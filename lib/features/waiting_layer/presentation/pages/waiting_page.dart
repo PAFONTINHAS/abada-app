@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
+import 'package:provider/provider.dart';
+import 'package:sistema_abada_capoeira/core/utils/controllers_utils.dart';
+import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/deactivate_account_button_widget.dart';
+import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/deactivate_account_dialog_widget.dart';
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/waiting_info_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/pending_status_badge_widget.dart';
 
@@ -68,7 +74,11 @@ class WaitingPage extends StatelessWidget {
                   height: 52,
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      LoggingService.displayInfo('Editar Perfil');
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const EditProfilePage(),
+                        ),
+                      );
                     },
                     icon: Icon(Icons.person_outline, color: Colors.white),
                     label: Text(
@@ -88,7 +98,59 @@ class WaitingPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 10)
+                SizedBox(height: 10),
+                //botao sair da conta
+                // TODO: integrar com autenticação
+                SizedBox(
+                  height: 52,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      ControllersUtils.cleanControllers(context);
+
+                      final authController = context.read<AuthController>();
+
+                      await authController.logoutUser();
+                    },
+                    icon: Icon(Icons.logout, color: Color(0xFF5424D6)),
+                    label: Text(
+                      'Sair da conta',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Color(0xFF5424D6),
+                      side: BorderSide(color: Color(0xFF5424D6)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10),
+                DeactivateAccountButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (dialogContext) => DeactivateAccountDialog(
+                        onConfirm: () async {
+                          final authController = context.read<AuthController>();
+                          final profileController = context
+                              .read<ProfileController>();
+                          final deactivated = await profileController
+                              .deactivateAccount();
+                          if (!deactivated || !dialogContext.mounted) {
+                            return deactivated;
+                          }
+
+                          Navigator.pop(dialogContext);
+                          return await authController.deleteCurrentUser();
+                        },
+                      ),
+                    );
+                  },
+                ),
               ],
             ),
           ),

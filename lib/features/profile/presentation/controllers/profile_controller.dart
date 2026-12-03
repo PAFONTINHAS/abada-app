@@ -24,12 +24,11 @@ class ProfileController extends ChangeNotifier {
   );
 
   ProfileLoadStatus status = ProfileLoadStatus.loading;
-  
+
   late UserProfileEntity _userProfile;
   UserProfileEntity get userProfile => _userProfile;
 
   String? errorMessage;
-
 
   Future<void> getUserProfile(String userId) async {
     status = ProfileLoadStatus.loading;
@@ -57,12 +56,16 @@ class ProfileController extends ChangeNotifier {
     required String fullName,
     required String email,
     required String phoneNumber,
+    String? nickname,
+    String? currentBelt,
   }) async {
     final result = await _updateProfileInfoUseCase.execute(
       userProfileEntity: _userProfile,
       fullName: fullName,
       email: email,
       phoneNumber: phoneNumber,
+      nickname: nickname,
+      currentBelt: currentBelt,
     );
 
     final success = result.fold(

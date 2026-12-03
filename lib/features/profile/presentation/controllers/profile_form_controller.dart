@@ -1,18 +1,23 @@
 import 'dart:typed_data';
+import 'package:sistema_abada_capoeira/core/utils/abada_belts.dart';
+
 import 'profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/validators/info_profile_validator.dart';
 
 class ProfileFormController extends ChangeNotifier {
+
+
   final ProfileController _profileController;
 
-  late final TextEditingController nameController;
-  late final TextEditingController emailController;
-  late final TextEditingController phoneController;
-  late final TextEditingController nicknameController;
-  late final TextEditingController beltController;
+  late final TextEditingController nameController = TextEditingController();
+  late final TextEditingController emailController = TextEditingController();
+  late final TextEditingController phoneController = TextEditingController();
+  late final TextEditingController nicknameController = TextEditingController();
+  late final TextEditingController beltController = TextEditingController();
 
   bool _initialized = false;
   bool isUploadingPhoto = false;
@@ -20,7 +25,7 @@ class ProfileFormController extends ChangeNotifier {
   String? errorMessage;
   String? photoErrorMessage;
 
-  void cleanController(){
+  void cleanController() {
     _initialized = false;
     isUploadingPhoto = false;
     isSaving = false;
@@ -28,15 +33,11 @@ class ProfileFormController extends ChangeNotifier {
     emailController.clear();
     phoneController.clear();
     nicknameController.clear();
-    beltController.clear();
+    beltController.text = AbadaBelts.belts.first.belt;
   }
 
   ProfileFormController(this._profileController) {
-    nameController = TextEditingController();
-    emailController = TextEditingController();
-    phoneController = TextEditingController();
-    nicknameController = TextEditingController();
-    beltController = TextEditingController();
+    beltController.text = AbadaBelts.belts.first.belt;
   }
 
   void initialize(UserProfileEntity? profile) {
@@ -45,10 +46,15 @@ class ProfileFormController extends ChangeNotifier {
     nameController.text = profile.fullName;
     emailController.text = profile.email;
     phoneController.text = profile.phoneNumber;
+    nicknameController.text = profile.nickname;
+    beltController.text = AbadaBelts.belts.fromString(profile.currentBelt);
     _initialized = true;
   }
 
   bool get isInitialized => _initialized;
+  bool get canEditBeltAndNicknameDirectly =>
+      _profileController.userProfile.role.isProfessor ||
+      _profileController.userProfile.role.isCoordinator;
 
   bool get isValid =>
       InfoProfileValidator.isValidFullName(nameController.text) &&
@@ -60,6 +66,16 @@ class ProfileFormController extends ChangeNotifier {
     beltController.clear();
   }
 
+
+  void setBeltController(String? value){
+
+    if(value == null) return;
+
+    beltController.text = value;
+
+    notifyListeners();
+  }
+
   Future<bool> save() async {
     if (!isValid) {
       errorMessage = 'Preencha nome, e-mail e telefone corretamente.';
@@ -69,15 +85,20 @@ class ProfileFormController extends ChangeNotifier {
 
     final profile = _profileController.userProfile;
 
-
     isSaving = true;
     errorMessage = null;
     notifyListeners();
     try {
       final success = await _profileController.updatePersonalInfo(
-        fullName: _fullNameToSave(nameController.text, profile.nickname),
+        fullName: profile.fullName,
         email: emailController.text.trim(),
         phoneNumber: phoneController.text.trim(),
+        nickname: canEditBeltAndNicknameDirectly
+            ? nicknameController.text.trim()
+            : null,
+        currentBelt: canEditBeltAndNicknameDirectly
+            ? beltController.text.trim()
+            : null,
       );
       if (!success) errorMessage = _profileController.errorMessage;
       return success;
@@ -151,15 +172,6 @@ class ProfileFormController extends ChangeNotifier {
       isUploadingPhoto = false;
       notifyListeners();
     }
-  }
-
-  String _fullNameToSave(String value, String nickname) {
-    final name = value.trim();
-    final nicknamePrefix = nickname.trim();
-    if (nicknamePrefix.isNotEmpty && name.startsWith('$nicknamePrefix ')) {
-      return name.substring(nicknamePrefix.length).trim();
-    }
-    return name;
   }
 
   @override

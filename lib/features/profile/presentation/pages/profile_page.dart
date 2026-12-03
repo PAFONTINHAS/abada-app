@@ -6,6 +6,7 @@ import 'package:sistema_abada_capoeira/core/utils/controllers_utils.dart';
 import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/tusca_entity.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
+import 'package:sistema_abada_capoeira/features/auth/domain/extensions/user_role_extension.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/personal_info_widget.dart';
@@ -42,7 +43,7 @@ class ProfilePage extends StatelessWidget {
           children: [
             ProfileHeaderWidget(
               userName: profile.displayName,
-              roleLabel: profile.role.string,
+              roleLabel: UserRoleExtension.convertToUIText(profile.role),
               cityLabel: _cityLabel(profile),
               photoUrl: profile.photoUrl ?? '',
             ),
@@ -67,29 +68,29 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // if (profile.tusca.isApplicableTusca)
-            //   TuscaSealCardWidget(
-            //     tuscaEntity: profile.tusca,
-            //     onDownloadReceipt: () {
-            //       showDialog(
-            //         context: context,
-            //         builder: (context) => TuscaReceiptDialog(profile: profile),
-            //       );
-            //     },
-            //   ),
+            if (profile.role.canViewTusca && profile.tusca.isApplicableTusca)
+              TuscaSealCardWidget(
+                tuscaEntity: profile.tusca,
+                onDownloadReceipt: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => TuscaReceiptDialog(profile: profile),
+                  );
+                },
+              ),
 
-            // const SizedBox(height: 20),
-            // QuickActionsSectionWidget(
-            //   onRequestExemption: () {
-            //     context.push('/fee-exemption/request');
-            //   },
-            //   onPayFee: () {
-            //     // TODO: Navegar para Pagar taxa (RF14)
-            //   },
-            // ),
-            // const SizedBox(height: 24),
-
-
+            if (profile.role.canViewTusca) ...[
+              const SizedBox(height: 20),
+              QuickActionsSectionWidget(
+                onRequestExemption: () {
+                  context.push('/fee-exemption/request');
+                },
+                onPayFee: () {
+                  // TODO: Navegar para Pagar taxa (RF14)
+                },
+              ),
+            ],
+            const SizedBox(height: 24),
             ProfileActionButtonWidget(
               label: 'Sair da Conta',
               isLoading: false,
