@@ -76,9 +76,7 @@ class ClassRemoteDatasourceImpl implements ClassRemoteDatasource {
   }
 
   @override
-  Future<Either<Failure, List<ClassEntity>>> getClassesByIdList(
-    List<String> classesId,
-  ) async {
+  Future<Either<Failure, List<ClassEntity>>> getClassesByIdList(List<String> classesId) async {
     try {
       if (classesId.isEmpty) return Right([]);
 
@@ -87,32 +85,9 @@ class ClassRemoteDatasourceImpl implements ClassRemoteDatasource {
           .where(FieldPath.documentId, whereIn: classesId)
           .get();
 
-      final List<ClassEntity> classes = [];
-
-      for (final classDocument in snapshots.docs) {
-        ClassEntityModel classEntityModel = ClassEntityModel.fromSnapshot(
-          classDocument,
-        );
-
-        final membersSnapshots = await _firestore
-            .collection('classes')
-            .doc(classDocument.id)
-            .collection("students")
-            .get();
-
-        List<ClassMemberEntity> members = [];
-
-        for (final memberDocument in membersSnapshots.docs) {
-          final memberEntityModel = ClassMemberEntityModel.fromSnapshot(
-            memberDocument,
-          );
-
-          members.add(memberEntityModel);
-        }
-
-        classEntityModel = classEntityModel.copyWith(members: members);
-        classes.add(classEntityModel);
-      }
+      final List<ClassEntity> classes = snapshots.docs
+        .map((doc) => ClassEntityModel.fromSnapshot(doc))
+        .toList();
 
       return Right(classes);
     } catch (exception) {
@@ -122,6 +97,31 @@ class ClassRemoteDatasourceImpl implements ClassRemoteDatasource {
       );
     }
   }
+  
+  @override
+  Future<Either<Failure, List<ClassMemberEntity>>> getClassMembers(String classId) async{
+
+   try{
+
+    final callable = _functions.httpsCallable("getClassMembersData");
+
+    final response = await callable.call(classId);
+
+    final List<dynamic> membersData = response.data['members'];
+
+
+      final members = membersData
+        .map((data) => ClassMemberEntityModel.fromMap(data))
+        .toList();
+
+    return Right(members);
+
+   }catch(exception){
+    return ExceptionHandler.handleException(exception: exception, contextMessage: "getClassMembers");
+   } 
+  }
+
+
 
   @override
   Future<Either<Failure, void>> addStudentToClass(
@@ -130,7 +130,7 @@ class ClassRemoteDatasourceImpl implements ClassRemoteDatasource {
   ) async {
     try {
       final callable = _functions.httpsCallable(
-        "approveMemberRequestAndAddToClass",
+        "approvmberRequestAndAddToClass",
       );
 
       await callable.call({'memberId': studentId, 'classId': classId});

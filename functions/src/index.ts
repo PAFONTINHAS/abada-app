@@ -29,5 +29,10 @@ export {cancelEvent}
 export {leaveClass}
   from "./leaveClass";
 
-export {approveUserDataChangeRequest as updateUserData}
-  from "./updateUserData";
+export {approveUserDataChangeRequest}
+  from "./approveUserDataChangeRequest";
+
+export {getClassMembersData}
+  from "./getClassMembersData";
+
+

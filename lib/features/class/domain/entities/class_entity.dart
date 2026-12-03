@@ -11,12 +11,14 @@ class ClassEntity {
     required this.schedule,
     required this.professor,
     this.members = const [],
+    this.membersQuantity = 0,
     required this.locationAddress,
   }); 
 
   final String classId;
   final String unitName;
   final String locationId;
+  final int membersQuantity;
   final String locationAddress;
   final List<ScheduleEntity> schedule;
   final ClassProfessorEntity professor;

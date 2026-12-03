@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sistema_abada_capoeira/features/member_validation/presentation/controllers/membership_validation_controller.dart';
-import 'package:sistema_abada_capoeira/features/member_validation/presentation/widgets/membership_request_item_widget.dart';
 import 'package:sistema_abada_capoeira/shared/widgets/requests_empty_state_widget.dart';
-import 'package:sistema_abada_capoeira/features/member_validation/presentation/widgets/membership_requests_error_state_widget.dart';
+import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:sistema_abada_capoeira/features/member_validation/presentation/widgets/membership_request_item_widget.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/widgets/membership_requests_header_widget.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/widgets/membership_requests_info_card_widget.dart';
-import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
+import 'package:sistema_abada_capoeira/features/member_validation/presentation/controllers/membership_validation_controller.dart';
+import 'package:sistema_abada_capoeira/features/member_validation/presentation/widgets/membership_requests_error_state_widget.dart';
 
 class MembershipRequestsPage extends StatelessWidget {
-  const MembershipRequestsPage({super.key});
+  const MembershipRequestsPage({super.key}); 
 
   @override
   Widget build(BuildContext context) {

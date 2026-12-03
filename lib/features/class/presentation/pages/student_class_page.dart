@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sistema_abada_capoeira/core/router/route_controller.dart';
 import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
 import 'package:sistema_abada_capoeira/shared/appBar/custom_app_bar_widget.dart';
 import 'package:sistema_abada_capoeira/shared/body/standard_scaffold_body_widget.dart';
 import 'package:sistema_abada_capoeira/shared/section_widgets/section_title_widget.dart';
@@ -15,22 +17,47 @@ import 'package:sistema_abada_capoeira/features/class/presentation/widgets/stude
 import 'package:sistema_abada_capoeira/features/class/presentation/widgets/student_page_belt_info_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/widgets/student_page_class_info_card_widget.dart';
 
-class StudentClassPage extends StatelessWidget {
+class StudentClassPage extends StatefulWidget {
   const StudentClassPage({super.key, this.selectedClass});
 
   final ClassEntity? selectedClass;
+
+  @override
+  State<StudentClassPage> createState() => StudentClassPageState();
+}
+
+class StudentClassPageState extends State<StudentClassPage> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async{
+
+      final classController = context.read<ClassController>();
+      final profileController = context.read<ProfileController>();
+
+      UserProfileEntity userProfileEntity = profileController.userProfile;
+
+      final selectedClass = widget.selectedClass ?? classController.attendedClasses.first;
+
+      classController.setSelectedClass(selectedClass);
+
+      if(selectedClass.members.isEmpty && selectedClass.membersQuantity > 0){
+        LoggingService.displayInfo("Lista de membros vazia, pegando do servidor");
+
+        await classController.getClassMembers(widget.selectedClass!.classId, userProfileEntity.uid);
+      }else{
+        LoggingService.displayInfo("Lista de membros encontrada localmente");
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final profileController = context.read<ProfileController>();
     final classController = context.read<ClassController>();
     final userProfile = profileController.userProfile;
-
-    final ClassEntity initialClass =
-        selectedClass ?? classController.attendedClasses.first;
-
-    final userIsProfessor =
-        userProfile.uid == initialClass.professor.professorId;
 
     return Scaffold(
       backgroundColor: Colors.grey.shade50,
@@ -42,26 +69,36 @@ class StudentClassPage extends StatelessWidget {
         padding: EdgeInsets.all(16),
         child: Consumer<ClassController>(
           builder: (context, controller, child) {
+
             if (controller.isLoading) {
+              return Center(
+                child: Column(
+                  children: [
+                    CircularProgressIndicator(),
+
+                    Text("Carregando os dados da sua turma..."),
+                  ],
+                ),
+              );
+            }
+
+            if(controller.errorMessage != null || controller.selectedClass == null){
               return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
 
-                  Text("Carregando os dados da sua turma..."),
+                  Text("Houve um erro ao carregar sua turma: ${controller.errorMessage}"),
                 ],
               );
             }
 
-            final classEntity =
-                [
-                  ...controller.lecturedClasses,
-                  ...controller.attendedClasses,
-                ].cast<ClassEntity?>().firstWhere(
-                  (item) => item!.classId == initialClass.classId,
-                  orElse: () => initialClass,
-                )!;
+            ClassEntity selectedClass = classController.selectedClass!;
+
+            final userIsProfessor = userProfile.uid == selectedClass.professor.professorId;
+
             final classMetrics = controller.getClassMetrics(
-              classEntity,
+              selectedClass,
               currentUserId: userProfile.uid,
             );
 
@@ -90,7 +127,7 @@ class StudentClassPage extends StatelessWidget {
 
               final success = await controller.removeStudentFromClass(
                 studentId: student.studentId,
-                classId: classEntity.classId,
+                classId: selectedClass.classId,
               );
 
               if (!context.mounted) return;
@@ -108,7 +145,7 @@ class StudentClassPage extends StatelessWidget {
             return Column(
               children: [
                 StudentPageClassInfoCardWidget(
-                  classEntity: classEntity,
+                  classEntity: selectedClass,
                   totalStudents: classMetrics.totalStudents,
                 ),
 
@@ -145,7 +182,7 @@ class StudentClassPage extends StatelessWidget {
                     buttonColor: ColorConstants.indigoColor,
                     onPressed: () => RouteController.redirectToMigrateClassPage(
                       context: context,
-                      classEntity: classEntity,
+                      classEntity: selectedClass,
                     ),
                   ),
 
@@ -164,3 +201,4 @@ class StudentClassPage extends StatelessWidget {
     );
   }
 }
+

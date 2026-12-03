@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:sistema_abada_capoeira/core/errors/failure.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/entities/class_entity.dart';
+import 'package:sistema_abada_capoeira/features/class/domain/entities/class_member_entity.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/repository/class_repository.dart';
 import 'package:sistema_abada_capoeira/features/class/data/datasources/class_remote_datasource/class_remote_datasource.dart';
 
@@ -50,4 +51,10 @@ class ClassRepositoryImpl implements ClassRepository {
   Future<Either<Failure, void>> leaveClass(String classId) async {
     return await remoteDatasource.leaveClass(classId);
   }
+
+  @override
+  Future<Either<Failure, List<ClassMemberEntity>>> getClassMembers(String classId) async{
+    return await remoteDatasource.getClassMembers(classId);
+  }
+
 }
