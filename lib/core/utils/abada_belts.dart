@@ -50,6 +50,10 @@ extension AbadaBeltsListExtension on List<AbadaBelt>{
   List<AbadaBelt> students(){
     return where((belt) => belt.category == 'aluno').toList();
   }
+
+  String fromString(String belt){
+    return firstWhere((abadaBelt) => abadaBelt.belt == belt.toUpperCase()).belt;
+  }
 }
 
 

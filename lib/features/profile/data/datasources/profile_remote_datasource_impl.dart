@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dartz/dartz.dart';
 import 'package:sistema_abada_capoeira/core/constants/database_constants.dart';
 import 'package:sistema_abada_capoeira/features/profile/data/models/graduation_history_entity_model.dart';
@@ -15,6 +16,7 @@ import 'package:sistema_abada_capoeira/core/errors/exception_handler.dart';
 
 class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   final FirebaseFirestore firestore = FirebaseFirestore.instance;
+  final FirebaseFunctions functions = FirebaseFunctions.instance;
   
 
     @override
@@ -179,30 +181,10 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
     required String profileCollection,
   }) async {
     try {
-      final requestRef = _changeRequestReference(request.id);
-      final profileRef = firestore
-          .collection(profileCollection)
-          .doc(request.userId);
-      await firestore.runTransaction((transaction) async {
-        final requestSnapshot = await transaction.get(requestRef);
-        if (!requestSnapshot.exists) {
-          throw Exception('Solicitação não encontrada.');
-        }
-        if (requestSnapshot.data()?['status'] != 'pending') {
-          throw Exception('Esta solicitação já foi analisada.');
-        }
-        if (status == ProfileChangeRequestStatus.approved) {
-          final profileSnapshot = await transaction.get(profileRef);
-          if (!profileSnapshot.exists) {
-            throw Exception('Perfil do aluno não encontrado.');
-          }
-          transaction.update(profileRef, profileUpdates);
-        }
-        transaction.update(requestRef, {
-          'status': status.name,
-          'decisionDate': FieldValue.serverTimestamp(),
-        });
-      });
+      final callbale = functions.httpsCallable('updateUserData');
+
+      await callbale.call(request.id);
+
       return Right(null);
     } catch (exception) {
       return ExceptionHandler.handleException(
@@ -210,11 +192,5 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
         contextMessage: 'updateChangeRequest',
       );
     }
-  }
-
-  DocumentReference<Map<String, dynamic>> _changeRequestReference(
-    String requestId,
-  ) {
-    return firestore.collection('change_requests').doc(requestId);
   }
 }

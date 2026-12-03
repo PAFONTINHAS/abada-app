@@ -1,4 +1,6 @@
 import 'dart:typed_data';
+import 'package:sistema_abada_capoeira/core/utils/abada_belts.dart';
+
 import 'profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -7,13 +9,15 @@ import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_pro
 import 'package:sistema_abada_capoeira/features/profile/domain/validators/info_profile_validator.dart';
 
 class ProfileFormController extends ChangeNotifier {
+
+
   final ProfileController _profileController;
 
-  late final TextEditingController nameController;
-  late final TextEditingController emailController;
-  late final TextEditingController phoneController;
-  late final TextEditingController nicknameController;
-  late final TextEditingController beltController;
+  late final TextEditingController nameController = TextEditingController();
+  late final TextEditingController emailController = TextEditingController();
+  late final TextEditingController phoneController = TextEditingController();
+  late final TextEditingController nicknameController = TextEditingController();
+  late final TextEditingController beltController = TextEditingController();
 
   bool _initialized = false;
   bool isUploadingPhoto = false;
@@ -29,15 +33,11 @@ class ProfileFormController extends ChangeNotifier {
     emailController.clear();
     phoneController.clear();
     nicknameController.clear();
-    beltController.clear();
+    beltController.text = AbadaBelts.belts.first.belt;
   }
 
   ProfileFormController(this._profileController) {
-    nameController = TextEditingController();
-    emailController = TextEditingController();
-    phoneController = TextEditingController();
-    nicknameController = TextEditingController();
-    beltController = TextEditingController();
+    beltController.text = AbadaBelts.belts.first.belt;
   }
 
   void initialize(UserProfileEntity? profile) {
@@ -47,7 +47,7 @@ class ProfileFormController extends ChangeNotifier {
     emailController.text = profile.email;
     phoneController.text = profile.phoneNumber;
     nicknameController.text = profile.nickname;
-    beltController.text = profile.currentBelt;
+    beltController.text = AbadaBelts.belts.fromString(profile.currentBelt);
     _initialized = true;
   }
 
@@ -64,6 +64,16 @@ class ProfileFormController extends ChangeNotifier {
   void clearChangeRequestFields() {
     nicknameController.clear();
     beltController.clear();
+  }
+
+
+  void setBeltController(String? value){
+
+    if(value == null) return;
+
+    beltController.text = value;
+
+    notifyListeners();
   }
 
   Future<bool> save() async {

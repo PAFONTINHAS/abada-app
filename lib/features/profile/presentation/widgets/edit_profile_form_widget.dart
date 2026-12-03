@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sistema_abada_capoeira/core/utils/abada_belts.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_form_controller.dart';
+import 'package:sistema_abada_capoeira/shared/inputs/dropdown_input_widget.dart';
 import 'profile_action_button_widget.dart';
 import 'labeled_text_widget.dart';
 import 'personal_info_form_widget.dart';
@@ -19,6 +21,14 @@ class EditProfileFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final belts = AbadaBelts.belts.map((studentBelt) {
+      return DropdownMenuItem<String>(
+        value: studentBelt.belt,
+        child: Text(studentBelt.belt, overflow: TextOverflow.ellipsis),
+      );
+    }).toList();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -40,11 +50,15 @@ class EditProfileFormWidget extends StatelessWidget {
             controller: controller.nicknameController,
           ),
           const SizedBox(height: 14),
-          LabeledTextField(
-            label: 'Corda',
-            icon: Icons.emoji_events_outlined,
-            controller: controller.beltController,
+
+          DropdownInputWidget(
+            items: belts,
+            menuMaxHeight: 500,
+            inputHint: "Selecione sua corda",
+            initialValue:  controller.beltController.text,
+            onSelectedItem: (value) => controller.setBeltController(value),
           ),
+
         ] else ...[
           const Text(
             'Solicitar alteração de apelido ou corda',
