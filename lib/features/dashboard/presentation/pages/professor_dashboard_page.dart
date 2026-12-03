@@ -18,8 +18,10 @@ class ProfessorDashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final membershipController = context.read<MembershipValidationController>();
     final profileController = context.read<ProfileController>();
+    final changesController = context.watch<PendingProfileChangeRequestsController>();
 
     final memberEntryRequests = membershipController.requests;
+    final profileChangeRequests = changesController.requests;
 
     final memberEntryRequestsQuantity = memberEntryRequests.length;
     final profileChangeRequestsQuantity = context
@@ -57,9 +59,7 @@ class ProfessorDashboardPage extends StatelessWidget {
 
             DashboardRequestsSectionWidget(
               memberEntryRequests: memberEntryRequests,
-              profileChangeRequests: context
-                  .watch<PendingProfileChangeRequestsController>()
-                  .requests,
+              profileChangeRequests: profileChangeRequests,
               professorId: userId,
             ),
           ],
