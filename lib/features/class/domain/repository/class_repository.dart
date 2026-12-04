@@ -14,7 +14,7 @@ abstract class ClassRepository {
   Future<Either<Failure, void>> addStudentToClass(String studentId, String classId);
   Future<Either<Failure, List<ClassEntity>>> getClassesByIdList(List<String> classesId);
   Future<Either<Failure, void>> removeStudentFromClass(String studentId, String classId);
-
+  Future<Either<Failure, ClassEntity>> getClassById(String classId);
 
 
 

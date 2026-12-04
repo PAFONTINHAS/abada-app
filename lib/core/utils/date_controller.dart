@@ -92,5 +92,16 @@ class DateController{
     }
   }
 
+  static bool isSameDayAndMonth(DateTime firstDate, DateTime secondDate){
+    return firstDate.day == secondDate.day && firstDate.month == secondDate.month;
+  }
+  
+  static bool isSameHourAndMinute(DateTime firstDate, DateTime secondDate){
+    return firstDate.hour == secondDate.hour && firstDate.minute == secondDate.minute;
+  }
+
+  static bool isSecondDateEarlierThanFirstDate(DateTime firstDate, DateTime secondDate){
+    return secondDate.isBefore(firstDate);
+  }
 }
 

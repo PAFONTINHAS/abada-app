@@ -2,6 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:sistema_abada_capoeira/core/providers/membership_validation_providers.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/repository/class_repository.dart';
+import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_by_id_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_members_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/update_class_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/create_class_usecase.dart';
@@ -29,6 +30,7 @@ class ClassProviders {
   static final UpdateClassUsecase updateClassUsecase = UpdateClassUsecase(classRepository);
   
   static final GetClassMetricsUsecase getClassMetricsUsecase = GetClassMetricsUsecase();
+  static final GetClassByIdUsecase getClassByIdUsecase = GetClassByIdUsecase(classRepository);
   static final GetClassMembersUsecase getClassMembersUsecase = GetClassMembersUsecase(classRepository);
   static final GetAttendedClassesUsecase getAttendedClassesUsecase = GetAttendedClassesUsecase(classRepository);
   static final GetLecturedClassesUsecase getLecturedClassesUsecase = GetLecturedClassesUsecase(classRepository);
@@ -44,10 +46,11 @@ class ClassProviders {
       create: (_) => ClassController(
         createClassUsecase,
         updateClassUsecase,
-        getAttendedClassesUsecase,
-        getLecturedClassesUsecase,
+        getClassByIdUsecase,
         getClassMembersUsecase,
         getClassMetricsUsecase,
+        getAttendedClassesUsecase,
+        getLecturedClassesUsecase,
         removeStudentFromClassUsecase,
       ),
     ),

@@ -1,9 +1,9 @@
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_type.dart';
 
-class CreateEventRequestUsecaseValidator {
+class CreateEventUsecaseValidator {
 
-  CreateEventRequestUsecaseValidator._();
+  CreateEventUsecaseValidator._();
 
   static String? validate(EventEntity event){
 

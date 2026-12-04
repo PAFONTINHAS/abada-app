@@ -13,7 +13,7 @@ abstract class ClassRemoteDatasource {
   Future<Either<Failure, void>> removeStudentFromClass(String studentId, String classId);
   Future<Either<Failure, void>> leaveClass(String classId);
   Future<Either<Failure, List<ClassMemberEntity>>> getClassMembers(String classId);
-
+  Future<Either<Failure, ClassEntity>> getClassById(String classId);
 
 
 }

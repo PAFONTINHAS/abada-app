@@ -1,21 +1,20 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:dartz/dartz.dart';
 import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/entities/class_entity.dart';
-import 'package:sistema_abada_capoeira/features/class/domain/entities/class_member_entity.dart';
+import 'package:sistema_abada_capoeira/features/class/domain/usecases/update_class_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/entities/class_metrics_entity.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/create_class_usecase.dart';
-import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_attended_classes_usecase.dart';
+import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_by_id_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_members_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_metrics_usecase.dart';
+import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_attended_classes_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_lectured_classes_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/remove_student_from_class_usecase.dart';
-import 'package:sistema_abada_capoeira/features/class/domain/usecases/update_class_usecase.dart';
 
 class ClassController extends ChangeNotifier {
   final UpdateClassUsecase _updateClassUsecase;
   final CreateClassUsecase _createClassUsecase;
+  final GetClassByIdUsecase _getClassByIdUsecase;
   final GetClassMembersUsecase _getClassMembersUsecase;
   final GetClassMetricsUsecase _getClassMetricsUsecase;
   final GetAttendedClassesUsecase _getAttendedClassesUsecase;
@@ -25,10 +24,11 @@ class ClassController extends ChangeNotifier {
   ClassController(
     this._createClassUsecase,
     this._updateClassUsecase,
-    this._getAttendedClassesUsecase,
-    this._getLecturedClassesUsecase,
+    this._getClassByIdUsecase,
     this._getClassMembersUsecase,
     this._getClassMetricsUsecase,
+    this._getAttendedClassesUsecase,
+    this._getLecturedClassesUsecase,
     this._removeStudentFromClassUsecase,
   );
 
@@ -319,6 +319,44 @@ class ClassController extends ChangeNotifier {
 
     _isLoading = false;
     notifyListeners();
+    return success;
+  }
+
+
+  Future<bool> updateLectureClass(String classId) async{
+
+    _isLoading = true;
+    _errorMessage = null;
+
+    final index = _lecturedClasses.indexWhere((entity) => entity.classId == classId);
+
+    if(index == -1){
+      _errorMessage = "Turma não encontrada";
+      _isLoading = false;
+      notifyListeners();
+      return false;
+    }
+
+    final result = await _getClassByIdUsecase.call(classId);
+
+    final success = result.fold((failure){
+      _errorMessage = failure.message;
+      return false;
+    }, (updatedClass){
+
+      final updatedLecturedClassList = List<ClassEntity>.from(_lecturedClasses);
+
+      updatedLecturedClassList[index] = updatedClass;
+
+      _lecturedClasses = updatedLecturedClassList;
+
+      return true;
+    });
+
+    _isLoading = false;
+
+    notifyListeners();
+
     return success;
   }
 }

@@ -21,33 +21,34 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
   final ImageService _imageService = ImageService();
 
   @override
-  Future<Either<Failure, void>> activateEvent(String eventId) async{
-    try{
-
+  Future<Either<Failure, void>> activateEvent(String eventId) async {
+    try {
       final callbale = _functions.httpsCallable('activateEvent');
-
 
       await callbale.call(eventId);
 
       return Right(null);
-
-    } catch(exception){
-      return ExceptionHandler.handleException(exception: exception, contextMessage: "activeEvent");
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: "activeEvent",
+      );
     }
   }
 
   @override
-  Future<Either<Failure, void>> cancelEvent(String eventId) async{
-    try{
-
+  Future<Either<Failure, void>> cancelEvent(String eventId) async {
+    try {
       final callbale = _functions.httpsCallable('cancelEvent');
 
       await callbale.call(eventId);
 
       return Right(null);
-
-    } catch(exception){
-      return ExceptionHandler.handleException(exception: exception, contextMessage: "activeEvent");
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: "activeEvent",
+      );
     }
   }
 
@@ -95,43 +96,42 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
   }
 
   @override
-  Future<Either<Failure, EventsAndUserSubscriptions>> getEventsAndSubscriptions(String userId) async{
-    try{
-
-      final List<DocumentSnapshot> userSubscriptions = []; 
+  Future<Either<Failure, EventsAndUserSubscriptions>> getEventsAndSubscriptions(
+    String userId,
+  ) async {
+    try {
+      final List<DocumentSnapshot> userSubscriptions = [];
       final QuerySnapshot query = await _firestore
           .collection(DBCollections.ongoingEventsCollection)
           .where('eventActive', isEqualTo: true)
           .where('finishedEvent', isEqualTo: false)
           .get();
 
-      for(final document in query.docs){
-        
-        if(document.data() == null) continue;
-        
+      for (final document in query.docs) {
+        if (document.data() == null) continue;
+
         final subscriptionDoc = await _firestore
-          .collection(DBCollections.ongoingEventsCollection)
-          .doc(document.id)
-          .collection(DBCollections.eventSubscriptionsCollection)
-          .doc(userId)
-          .get();
+            .collection(DBCollections.ongoingEventsCollection)
+            .doc(document.id)
+            .collection(DBCollections.eventSubscriptionsCollection)
+            .doc(userId)
+            .get();
 
-        if(!subscriptionDoc.exists || subscriptionDoc.data() == null) continue;
+        if (!subscriptionDoc.exists || subscriptionDoc.data() == null) continue;
 
-
-        if(subscriptionDoc.exists && document.data() != null){
-
+        if (subscriptionDoc.exists && document.data() != null) {
           userSubscriptions.add(subscriptionDoc);
-        } 
+        }
       }
 
       final eventsList = query.docs
           .map((document) => EventEntityModel.fromSnapshot(document))
           .toList();
       final subscriptionsList = userSubscriptions
-          .map((document) => EventSubscriptionEntityModel.fromSnapshot(document))
+          .map(
+            (document) => EventSubscriptionEntityModel.fromSnapshot(document),
+          )
           .toList();
-
 
       return Right(
         EventsAndUserSubscriptions(
@@ -139,9 +139,11 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
           userSubscriptions: subscriptionsList,
         ),
       );
-
-    } catch(exception){
-      return ExceptionHandler.handleException(exception: exception, contextMessage: 'getEvents');
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: 'getEvents',
+      );
     }
   }
 
@@ -154,10 +156,10 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
 
       final entityModel = EventEntityModel.fromEntity(entity);
 
-      await _firestore
-          .collection('events')
-          .doc(entity.eventId)
-          .update({...entityModel.toMap(),'selectedMembersId': entityModel.selectedMembersId?.toList(),} );
+      await _firestore.collection('events').doc(entity.eventId).update({
+        ...entityModel.toMap(),
+        'selectedMembersId': entityModel.selectedMembersId?.toList(),
+      });
 
       return const Right(null);
     } catch (exception) {
@@ -169,12 +171,19 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
   }
 
   @override
-  Future<Either<Failure, String>> uploadEventImage(File eventImage, String fileName) async {
-    try{
+  Future<Either<Failure, String>> uploadEventImage(
+    File eventImage,
+    String fileName,
+  ) async {
+    try {
+      final String? imagePath = await _imageService.uploadEventImage(
+        eventImage,
+        fileName,
+        imageCollection: "events",
+      );
 
-      final String? imagePath = await _imageService.uploadEventImage(eventImage, fileName, imageCollection: "events");
-
-      if (imagePath == null) return Left(UnknownFailure("Erro ao salvar a imagem do evento"));
+      if (imagePath == null)
+        return Left(UnknownFailure("Erro ao salvar a imagem do evento"));
 
       return Right(imagePath);
     } catch (exception) {
@@ -187,12 +196,13 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
 
   @override
   Future<Either<Failure, EventEntity>> createEvent(EventEntity entity) async {
-    try{
-
+    try {
       final entityModel = EventEntityModel.fromEntity(entity);
 
-      final docReference = _firestore.collection(DBCollections.ongoingEventsCollection).doc();
-      
+      final docReference = _firestore
+          .collection(DBCollections.ongoingEventsCollection)
+          .doc();
+
       await docReference.set(entityModel.toMap());
 
       return Right(entityModel.copyWith(eventId: docReference.id));
@@ -224,8 +234,11 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
 
   @override
   Future<Either<Failure, void>> removeEvent(String eventId) async {
-    try{
-      await _firestore.collection(DBCollections.ongoingEventsCollection).doc(eventId).delete();
+    try {
+      await _firestore
+          .collection(DBCollections.ongoingEventsCollection)
+          .doc(eventId)
+          .delete();
 
       return Right(null);
     } catch (exception) {
@@ -234,15 +247,16 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
         contextMessage: 'removeEvent',
       );
     }
-
   }
 
   @override
-  Future<Either<Failure, EventSubscriptionEntity>> subscribeToEvent(EventSubscriptionEntity subscription) async{
-    try{
-
-
-      final subscriptionModel = EventSubscriptionEntityModel.fromEntity(subscription);
+  Future<Either<Failure, EventSubscriptionEntity>> subscribeToEvent(
+    EventSubscriptionEntity subscription,
+  ) async {
+    try {
+      final subscriptionModel = EventSubscriptionEntityModel.fromEntity(
+        subscription,
+      );
 
       String? documentId = subscription.minorStudentSubscriptionData != null
           ? null
@@ -253,21 +267,22 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
           .doc(subscription.eventId)
           .collection(DBCollections.eventSubscriptionsCollection)
           .doc(documentId);
-      
+
       await collectionReference.set(subscriptionModel.toMap());
 
       return Right(subscription.copyWith(id: collectionReference.id));
-
-    }catch(exception){
-
-      return ExceptionHandler.handleException(exception: exception, contextMessage: "subscribeToEvent");
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: "subscribeToEvent",
+      );
     }
   }
 
   @override
-  Future<Either<Failure, EventSubscriptionEntity?>> validateEventSubscriptionAvailability(String userId, String eventId) async{
-    try{
-
+  Future<Either<Failure, EventSubscriptionEntity?>>
+  validateEventSubscriptionAvailability(String userId, String eventId) async {
+    try {
       final subscriptionDocument = await _firestore
           .collection(DBCollections.ongoingEventsCollection)
           .doc(eventId)
@@ -275,37 +290,44 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
           .doc(userId)
           .get();
 
-      if(!subscriptionDocument.exists) return Right(null);
+      if (!subscriptionDocument.exists) return Right(null);
 
-      final model = EventSubscriptionEntityModel.fromSnapshot(subscriptionDocument);
+      final model = EventSubscriptionEntityModel.fromSnapshot(
+        subscriptionDocument,
+      );
 
       return Right(model);
-
-    }catch(exception){
-      return ExceptionHandler.handleException(exception: exception, contextMessage: "getEventSubscriptionByUserAndEventId");
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: "getEventSubscriptionByUserAndEventId",
+      );
     }
   }
 
   @override
-  Future<Either<Failure, List<EventSubscriptionEntity>>> getEventSubscriptions(String eventId) async{
-
-    try{
-
+  Future<Either<Failure, List<EventSubscriptionEntity>>> getEventSubscriptions(
+    String eventId,
+  ) async {
+    try {
       final subscriptionQuery = await _firestore
-        .collection(DBCollections.ongoingEventsCollection)
-        .doc(eventId)
-        .collection(DBCollections.eventSubscriptionsCollection)
-        .get();
+          .collection(DBCollections.ongoingEventsCollection)
+          .doc(eventId)
+          .collection(DBCollections.eventSubscriptionsCollection)
+          .get();
 
       final List<EventSubscriptionEntity> subscriptions = subscriptionQuery.docs
-          .map((document) => EventSubscriptionEntityModel.fromSnapshot(document))
+          .map(
+            (document) => EventSubscriptionEntityModel.fromSnapshot(document),
+          )
           .toList();
 
       return Right(subscriptions);
-
-    }catch(exception){
-      return ExceptionHandler.handleException(exception: exception, contextMessage: "getEventSubscriptions");
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: "getEventSubscriptions",
+      );
     }
-
   }
-  }
+}

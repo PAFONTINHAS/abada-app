@@ -79,13 +79,8 @@ export const approveMemberRequestAndAddToClass = functions.https.onCall(
 
       // Tratamento para evitar 'undefined' usando fallback para 'null'
       const memberBelt = memberData.belt ?? null;
-      let memberName = memberData.fullName ?? null;
-      let memberNickname = memberData.nickname ?? null;
-
-      if (!displaySensitiveData) {
-        memberName = null;
-        memberNickname = null;
-      }
+      const memberName = memberData.fullName ?? null;
+      const memberNickname = memberData.nickname ?? null;
 
       const batch = db.batch();
 

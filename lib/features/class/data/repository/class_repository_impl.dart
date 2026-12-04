@@ -57,4 +57,10 @@ class ClassRepositoryImpl implements ClassRepository {
     return await remoteDatasource.getClassMembers(classId);
   }
 
+  @override
+  Future<Either<Failure, ClassEntity>> getClassById(String classId) async{
+    return await remoteDatasource.getClassById(classId);
+  }
+
+
 }

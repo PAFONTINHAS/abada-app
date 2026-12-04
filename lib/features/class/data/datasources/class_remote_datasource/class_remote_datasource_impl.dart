@@ -130,7 +130,7 @@ class ClassRemoteDatasourceImpl implements ClassRemoteDatasource {
   ) async {
     try {
       final callable = _functions.httpsCallable(
-        "approvmberRequestAndAddToClass",
+        "approveMemberRequestAndAddToClass",
       );
 
       await callable.call({'memberId': studentId, 'classId': classId});
@@ -163,10 +163,26 @@ class ClassRemoteDatasourceImpl implements ClassRemoteDatasource {
     }
   }
 
+
   @override
-  Future<Either<Failure, void>> leaveClass(
-    String classId,
-  ) async {
+  Future<Either<Failure, ClassEntity>> getClassById(String classId) async{
+    try {
+      
+      final classDoc = await _firestore.collection(DBCollections.classesCollection).doc(classId).get();
+
+      final classModel = ClassEntityModel.fromSnapshot(classDoc);
+
+      return Right(classModel);
+    } catch (exception) {
+      return ExceptionHandler.handleException(
+        exception: exception,
+        contextMessage: "leaveClass",
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> leaveClass(String classId) async {
     try {
       final callable = _functions.httpsCallable("leaveClass");
 
