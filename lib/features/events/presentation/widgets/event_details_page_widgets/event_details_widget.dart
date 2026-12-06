@@ -99,6 +99,9 @@ class EventDetailsWidget extends StatelessWidget {
         RevisionPhaseAditionalProductsWidget(
           eventValue: eventValue,
           products: eventEntity.products,
+          ticketsAcquired: eventEntity.ticketsAcquired,
+          ticketsAvailable: eventEntity.ticketsAvailable.toString(),
+          
         ),
 
         // 6. Imagem de Capa do Evento

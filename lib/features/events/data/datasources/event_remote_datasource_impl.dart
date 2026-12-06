@@ -1,11 +1,12 @@
 import 'dart:io';
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dartz/dartz.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:sistema_abada_capoeira/core/errors/failure.dart';
 import 'package:sistema_abada_capoeira/core/services/image_service.dart';
 import 'package:sistema_abada_capoeira/core/errors/exception_handler.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/core/constants/database_constants.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
 import 'package:sistema_abada_capoeira/features/events/data/models/event_entity_model.dart';
@@ -61,6 +62,9 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
           .get();
 
       final entityModel = EventEntityModel.fromSnapshot(document);
+
+      LoggingService.displayInfo("Tickets Available: ${(document.data() as Map<String, dynamic>)['ticketsAbailable']}");
+
 
       return Right(entityModel);
     } catch (exception) {
@@ -280,8 +284,7 @@ class EventRemoteDatasourceImpl implements EventRemoteDatasource {
   }
 
   @override
-  Future<Either<Failure, EventSubscriptionEntity?>>
-  validateEventSubscriptionAvailability(String userId, String eventId) async {
+  Future<Either<Failure, EventSubscriptionEntity?>> validateEventSubscriptionAvailability(String userId, String eventId) async {
     try {
       final subscriptionDocument = await _firestore
           .collection(DBCollections.ongoingEventsCollection)

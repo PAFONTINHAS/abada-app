@@ -35,4 +35,7 @@ export {approveUserDataChangeRequest}
 export {getClassMembersData}
   from "./getClassMembersData";
 
+export {updateEventTicketAvailability}
+  from "./update_event_ticket_availability";
+
 

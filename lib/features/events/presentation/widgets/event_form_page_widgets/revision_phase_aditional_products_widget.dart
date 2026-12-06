@@ -10,9 +10,14 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
     super.key,
     required this.eventValue,
     required this.products,
+    required this.ticketsAcquired,
+    required this.ticketsAvailable,
+
   });
 
   final String eventValue;
+  final int? ticketsAcquired;
+  final String ticketsAvailable;
   final List<EventProductItem> products;
 
   @override
@@ -28,6 +33,17 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
           label: "Valor da Inscrição",
           value: isFree ? 'GRATUITO' : MaskFormatter.convertToReais(eventValue),
         ),
+
+        RevisionPhaseInfoRowWidget(
+          label: "Ingressos Totais",
+          value: "$ticketsAvailable ingressos",
+        ),
+        
+        if(ticketsAcquired != null)
+          RevisionPhaseInfoRowWidget(
+            label: "Ingressos Disponíveis",
+            value: "$ticketsAcquired ingressos",
+          ),
         const Divider(height: 20, color: ColorConstants.borderColor),
         const Text(
           "Produtos Cadastrados",

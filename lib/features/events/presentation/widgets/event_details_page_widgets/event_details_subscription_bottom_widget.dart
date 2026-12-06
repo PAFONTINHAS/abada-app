@@ -4,8 +4,13 @@ import 'package:sistema_abada_capoeira/features/events/presentation/controllers/
 import 'package:sistema_abada_capoeira/features/events/presentation/widgets/event_details_page_widgets/event_checkout_bottom_sheet_widget.dart';
 
 class EventDetailsSubscriptionBottomButtonWidget extends StatelessWidget {
-  const EventDetailsSubscriptionBottomButtonWidget({super.key, required this.controller});
+  const EventDetailsSubscriptionBottomButtonWidget({
+    super.key,
+    required this.controller,
+    required this.ticketsSoldOut,
+  });
 
+  final bool ticketsSoldOut;
   final EventDetailsController controller;
 
   @override
@@ -28,6 +33,9 @@ class EventDetailsSubscriptionBottomButtonWidget extends StatelessWidget {
             Expanded(
               child: ElevatedButton(
                 onPressed: () {
+
+                  if(ticketsSoldOut) return;
+                  
                   showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
@@ -40,7 +48,7 @@ class EventDetailsSubscriptionBottomButtonWidget extends StatelessWidget {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green.shade700,
+                  backgroundColor: !ticketsSoldOut ? Colors.green.shade700 : Colors.red.shade700,
                   foregroundColor: ColorConstants.whiteColor,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   elevation: 0,
@@ -48,8 +56,8 @@ class EventDetailsSubscriptionBottomButtonWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text(
-                  "Se inscrever",
+                child:  Text(
+                  !ticketsSoldOut ? "Se inscrever" : "Ingressos Esgotados",
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
               ),
