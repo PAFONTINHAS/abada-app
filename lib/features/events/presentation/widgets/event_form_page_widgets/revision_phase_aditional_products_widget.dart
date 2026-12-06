@@ -25,6 +25,12 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
 
     bool isFree = eventValue == "0.00";
 
+    int acquiredTickets = 0;
+
+    if(ticketsAcquired != null){
+      acquiredTickets = int.parse(ticketsAvailable) - ticketsAcquired!;
+    }
+
     return SectionDetailCardWidget(
       title: "Investimento & Produtos",
       icon: Icons.shopping_bag_outlined,
@@ -42,7 +48,7 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
         if(ticketsAcquired != null)
           RevisionPhaseInfoRowWidget(
             label: "Ingressos Disponíveis",
-            value: "$ticketsAcquired ingressos",
+            value: acquiredTickets > 0 ? "$acquiredTickets ingressos" : "Esgotado",
           ),
         const Divider(height: 20, color: ColorConstants.borderColor),
         const Text(
@@ -68,7 +74,7 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: products.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final product = products[index];
               return Container(
