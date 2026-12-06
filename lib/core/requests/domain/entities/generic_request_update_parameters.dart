@@ -11,12 +11,12 @@ class GenericRequestUpdateParameters {
   final Map<GenericRequestStatus, GenericRequestStatus>? transitions;
 
   const GenericRequestUpdateParameters({
-    this.updatedAt,
-    this.changeReason = '',
     required this.requestId,
-    this.rejectionReason = '',
-    this.status = GenericRequestStatus.requested,
-    this.additionalData = const {},
+    this.updatedAt,
     this.transitions,
+    this.changeReason = '',
+    this.rejectionReason = '',
+    this.additionalData = const {},
+    this.status = GenericRequestStatus.requested,
   });
 }

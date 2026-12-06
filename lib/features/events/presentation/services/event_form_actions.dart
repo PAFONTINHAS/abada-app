@@ -204,6 +204,8 @@ class EventFormActions {
         'Erro: ${eventRequestubmissionController.errorMessage}',
       );
 
+      eventFormController.setSubmitting(false);
+
       return;
     }
 

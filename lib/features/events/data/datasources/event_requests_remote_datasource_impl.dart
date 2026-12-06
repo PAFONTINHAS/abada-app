@@ -189,7 +189,9 @@ class EventRequestsRemoteDatasourceImpl extends RequestDatasourceImpl implements
       GenericRequestStatus? persistedStatus;
       final result = await updateGenericRequestWithTransaction(
         collectionId: DBCollections.eventsRequestsCollection,
-        params: GenericRequestUpdateParameters(requestId: requestId),
+        params: GenericRequestUpdateParameters(
+          requestId: requestId,
+        ),
         transitions: EventRequestPolicy.editingTransitions,
         updateRelatedDocuments: (transaction, requestSnapshot) async {
           final requestData = requestSnapshot.data();

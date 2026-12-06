@@ -1,3 +1,4 @@
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/core/utils/date_controller.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_type.dart';
@@ -29,21 +30,28 @@ class CreateEventUsecaseValidator {
 
   static String? validateDateAvailability(EventEntity currentEvent, List<EventEntity> activeEvents){
 
+    LoggingService.displayInfo("Validando disponibilidade de data");
+
     for(final activeEvent in activeEvents){
-
-      final activeInitDate = activeEvent.eventInitDate;
-      final currentInitDate = currentEvent.eventInitDate;
-
-      final activeEndingDate = activeEvent.eventEndingDate;
-      final currentEndingDate = currentEvent.eventEndingDate;
 
       if(currentEvent.eventLocation != activeEvent.eventLocation) continue;
 
-      if(DateController.isSameHourAndMinute(activeInitDate, activeInitDate)) return "Já existe um evento que se inicia na mesma hora que o seu evento. Escolha outra data/hora de início";
+      final activeInit = activeEvent.eventInitDate;
+      final activeEnd = activeEvent.eventEndingDate;
 
-      if(DateController.isSecondDateEarlierThanFirstDate(activeEndingDate, currentInitDate)) return "Já existe um evento que ocorrerá durante o início do seu evento. Escolha outra data/hora de início";
+      final currentInit = currentEvent.eventInitDate;
+      final currentEnd = currentEvent.eventEndingDate;
 
-      if(DateController.isSecondDateEarlierThanFirstDate(currentEndingDate, activeInitDate)) return "Já existe um evento que está programado para iniciar antes do fim do seu evento. Escolha outra data/hora de finalização do evento";
+      // O novo evento começa antes do ativo terminar E termina depois do ativo começar.
+      final hasOverlap = currentInit.isBefore(activeEnd) && currentEnd.isAfter(activeInit);
+
+      if (hasOverlap) {
+        // Mensagens específicas de acordo com onde está o conflito
+        if (currentInit.isAfter(activeInit) || currentInit.isAtSameMomentAs(activeInit)) {
+          return "Já existe um evento programado para este local durante o início do seu evento.";
+        }
+        return "Já existe um evento programado para este local que inicia antes do término do seu evento.";
+      }
     }
 
     return null;

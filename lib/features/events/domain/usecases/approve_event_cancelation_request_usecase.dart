@@ -12,7 +12,9 @@ class ApproveEventCancelationRequestUsecase extends StandardEventUsecase{
   Future<Either<Failure, void>> call(EventRequestEntity request) async{
 
     final approveRequest = await eventRepository.approveRequest(
-      GenericRequestUpdateParameters(requestId: request.requestId),
+      GenericRequestUpdateParameters(
+        requestId: request.requestId,
+      ),
     );
 
     return approveRequest.fold((failure) => Left(failure), (_) async{

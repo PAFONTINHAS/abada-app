@@ -103,9 +103,7 @@ class _EventFormPageState extends State<EventFormPage> {
                       showBackButton: phase != EventPhases.firstPhase,
                       onBack: () {
                         if (!form.isSubmitting) {
-                          context
-                              .read<EventFormPhasesController>()
-                              .previousFormPhase();
+                          context.read<EventFormPhasesController>().previousFormPhase();
                         }
                       },
                       onProceed: () => EventFormActions.proceed(context, phase),
