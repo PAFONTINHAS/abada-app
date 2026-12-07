@@ -38,4 +38,7 @@ export {getClassMembersData}
 export {updateEventTicketAvailability}
   from "./update_event_ticket_availability";
 
+export {generateMonthlyRegionalMetrics}
+  from "./generate_monthly_region_metrics";
+
 

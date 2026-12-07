@@ -1,4 +1,5 @@
 import 'package:sistema_abada_capoeira/core/providers/bottom_navigation_providers.dart';
+import 'package:sistema_abada_capoeira/core/providers/metrics_providers.dart';
 
 import 'membership_validation_providers.dart';
 import 'package:provider/single_child_widget.dart';
@@ -25,6 +26,7 @@ class ProvidersInjection {
       ...ClassProviders.providers,
       ...EventProviders.providers,
       ...SplashProviders.providers,
+      ...MetricsProviders.providers,
       ...ProfileProviders.providers,
       ...LocationProviders.providers,
       ...FeeExemptionProviders.providers,

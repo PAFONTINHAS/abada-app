@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/auth_routes.dart';
+import 'package:sistema_abada_capoeira/core/router/routes/metrics_routes.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/splash_route.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/fee_exemption_routes.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/bottom_navigation_branches.dart';
@@ -50,6 +51,7 @@ class AppRouter {
       // StatefulShellRoute(branches: branches, navigatorContainerBuilder: navigatorContainerBuilder)
       AuthRoutes.route,
       SplashRoute.route,
+      MetricsRoutes.route,
       ...FeeExemptionRoutes.routes,
 
       StatefulShellRoute.indexedStack(

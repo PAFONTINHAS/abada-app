@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/features/location/domain/entities/location_entity.dart';
 
 class LocationEntityModel extends LocationEntity{
@@ -13,6 +14,8 @@ class LocationEntityModel extends LocationEntity{
     required super.longitude,
     required super.createdAt,
     required super.osmKey,
+    required super.city,
+    required super.state,
     super.isVisible
   });
 
@@ -34,6 +37,8 @@ class LocationEntityModel extends LocationEntity{
       district: data['district'],
       createdAt: createdAt,
       createdBy: data['createdBy'],
+      city: data['city'],
+      state: data['state'],
       latitude: geoPoint.latitude,
       longitude: geoPoint.longitude,
       osmKey: data['osmKey'] ?? '',
@@ -48,6 +53,8 @@ class LocationEntityModel extends LocationEntity{
       name: entity.name,
       createdBy: entity.createdBy,
       address: entity.address,
+      city: entity.city,
+      state: entity.state,
       latitude: entity.latitude,
       district: entity.district,
       longitude: entity.longitude,
@@ -65,7 +72,10 @@ class LocationEntityModel extends LocationEntity{
       'district': district,
       'createdAt': createdAt,
       'osmKey': osmKey,
-      'isVisible': isVisible
+      'isVisible': isVisible,
+      'city': city,
+      'state': state
+
     };
   }
 

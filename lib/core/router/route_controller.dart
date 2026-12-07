@@ -188,4 +188,10 @@ class RouteController {
     context.push("/classes/request_class_entry");
   }
 
+  static void redirectToMetricsPage({required BuildContext context}){
+    context.push("/metrics");
+  }
+
+  
+
 }
