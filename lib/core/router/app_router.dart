@@ -4,6 +4,7 @@ import 'package:sistema_abada_capoeira/core/router/routes/metrics_routes.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/splash_route.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/fee_exemption_routes.dart';
 import 'package:sistema_abada_capoeira/core/router/routes/bottom_navigation_branches.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/models/auth_status.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:sistema_abada_capoeira/features/bottom_navigation/presentation/pages/bottom_navigation_page.dart';
@@ -31,8 +32,8 @@ class AppRouter {
         return loginRoute;
       }
 
-      if (authStatus == AuthStatus.initializing ||
-          authStatus == AuthStatus.unknown) {
+      if (authStatus == AuthStatus.initializing || authStatus == AuthStatus.unknown) {
+
         if (currentPath == splashRoute) return null;
         return splashRoute;
       }

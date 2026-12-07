@@ -26,6 +26,7 @@ class ProfileController extends ChangeNotifier {
     this._updateDisplaySensitiveDataUsecase
   );
 
+
   ProfileLoadStatus status = ProfileLoadStatus.loading;
 
   late UserProfileEntity _userProfile;

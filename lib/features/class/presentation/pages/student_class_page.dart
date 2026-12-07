@@ -46,7 +46,7 @@ class StudentClassPageState extends State<StudentClassPage> {
       if(selectedClass.members.isEmpty && selectedClass.membersQuantity > 0){
         LoggingService.displayInfo("Lista de membros vazia, pegando do servidor");
 
-        await classController.getClassMembers(widget.selectedClass!.classId, userProfileEntity.uid);
+        await classController.getClassMembers(selectedClass.classId, userProfileEntity.uid);
       }else{
         LoggingService.displayInfo("Lista de membros encontrada localmente");
       }

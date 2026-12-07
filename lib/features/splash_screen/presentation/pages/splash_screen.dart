@@ -56,13 +56,21 @@ class _SplashScreenState extends State<SplashScreen> {
     LoggingService.displayEntityId("Id do usuário: ${user.uid}");
 
     try {
+
+
+      classController.cleanController();
+      eventRequestsController.cleanController();
+
       await dataLoadingController.fetchUserData(
         authController,
         profileController,
       );
 
       final userRole = profileController.userProfile.role;
-      dataLoadingController.fetchUserLocation(locationController, regionalMetricsController, userRole);
+
+      if(!userRole.isUnvalidatedUser) {
+        dataLoadingController.fetchUserLocation(locationController, regionalMetricsController, userRole);
+      }
       
       await dataLoadingController.fetchAttendedClasses(
         classController,

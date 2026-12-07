@@ -9,6 +9,7 @@ import 'package:sistema_abada_capoeira/features/profile/presentation/pages/edit_
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/classes_search_widget.dart';
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/request_status_badge.dart';
 import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/widgets/waiting_info_card_widget.dart';
+import 'package:sistema_abada_capoeira/shared/appBar/custom_app_bar_widget.dart';
 import 'package:sistema_abada_capoeira/shared/body/standard_scaffold_body_widget.dart';
 import 'package:sistema_abada_capoeira/shared/buttons/custom_text_button.dart';
 
@@ -39,6 +40,7 @@ class _WaitingPageState extends State<WaitingPage> {
 
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: CustomAppBarWidget(pageTitle: "Página de Espera", onNotificationTap: (){}),
       body: StandardScaffoldBodyWidget(
         child: Consumer<MembershipFollowUpController>(
           builder: (context, controller, child) {
