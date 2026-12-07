@@ -184,4 +184,14 @@ class RouteController {
     context.go('/news');
   }
 
+  static void redirectToRequestClassEntryPage({required BuildContext context}){
+    context.push("/classes/request_class_entry");
+  }
+
+  static void redirectToMetricsPage({required BuildContext context}){
+    context.push("/metrics");
+  }
+
+  
+
 }

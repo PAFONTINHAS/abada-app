@@ -9,6 +9,8 @@ class LocationEntity {
   final DateTime createdAt;
   final String osmKey;
   final bool isVisible;
+  final String city;
+  final String state;
 
   const LocationEntity({
     required this.id,
@@ -19,6 +21,8 @@ class LocationEntity {
     required this.latitude,
     required this.district,
     required this.longitude,
+    required this.city,
+    required this.state,
     required this.createdAt,
     this.isVisible = true,
   });
@@ -31,6 +35,8 @@ class LocationEntity {
     double? latitude,
     double? longitude,
     String? createdBy,
+    String? city,
+    String? state,
     DateTime? createdAt,
     String? osmKey,
     bool? isVisible,
@@ -46,6 +52,8 @@ class LocationEntity {
       district: district ?? this.district,
       longitude: longitude ?? this.longitude,
       createdAt: createdAt ?? this.createdAt,
+      city: city ?? this.city,
+      state: state ?? this.state,
     );
   }
 }

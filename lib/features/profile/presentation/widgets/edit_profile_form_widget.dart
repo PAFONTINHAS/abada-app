@@ -71,11 +71,15 @@ class EditProfileFormWidget extends StatelessWidget {
             controller: controller.nicknameController,
           ),
           const SizedBox(height: 14),
-          LabeledTextField(
-            label: 'Nova corda',
-            icon: Icons.emoji_events_outlined,
-            controller: controller.beltController,
+
+          DropdownInputWidget(
+            items: belts,
+            menuMaxHeight: 500,
+            inputHint: "Selecione sua corda",
+            initialValue:  controller.beltController.text,
+            onSelectedItem: (value) => controller.setBeltController(value),
           ),
+          
           const SizedBox(height: 12),
           Selector<ProfileFormController, bool>(
             selector: (_, profileFormController) =>

@@ -28,6 +28,7 @@ class EventFormController extends ChangeNotifier {
   GenericRequestStatus? _savedStatus;
   GenericRequestStatus? get savedStatus => _savedStatus;
 
+  final TextEditingController ticketsAvailableController = TextEditingController();
   final TextEditingController eventNameController = TextEditingController();
   final TextEditingController eventValueController = TextEditingController();
   final TextEditingController eventLocationController = TextEditingController();
@@ -123,12 +124,13 @@ class EventFormController extends ChangeNotifier {
     _eventInitDate = event.eventInitDate;
     _eventEndingDate = event.eventEndingDate;
     eventLocationController.text = event.eventLocation;
+    ticketsAvailableController.text = event.ticketsAvailable.toString();
 
 
     _eventImage = null;
     notifyListeners();
   }
-
+  
   void setEventLocation(String value) {
     eventLocationController.text = value;
     notifyListeners();
@@ -199,6 +201,8 @@ class EventFormController extends ChangeNotifier {
     final totalEventStringValue = MaskFormatter.convertMoneyDoubleToString(totalEventDoubleValue,);
     final now = DateTime.now();
 
+    int ticketsAvailable = int.parse(ticketsAvailableController.text);
+
     return EventEntity(
       city: place.city,
       state: place.state,
@@ -208,6 +212,7 @@ class EventFormController extends ChangeNotifier {
       longitude: place.longitude,
       eventId: _eventToEdit!.eventId,
       eventValue: totalEventStringValue,
+      ticketsAvailable: ticketsAvailable,
       eventInitDate: eventInitDate ?? now,
       eventName: eventNameController.text,
       selectedMembersId: selectedMemberIds,
@@ -241,6 +246,9 @@ class EventFormController extends ChangeNotifier {
     final totalEventStringValue = MaskFormatter.convertMoneyDoubleToString(totalEventDoubleValue,);
     final now = DateTime.now();
 
+    int ticketsAvailable = int.parse(ticketsAvailableController.text);
+
+
     return EventEntity(
       eventId: '',
       city: place.city,
@@ -250,6 +258,7 @@ class EventFormController extends ChangeNotifier {
       eventCreatorId: userId,
       latitude: place.latitude,
       longitude: place.longitude,
+      ticketsAvailable: ticketsAvailable,
       eventName: eventNameController.text.trim(),
       eventCreatorNickname:  userNickname,
       eventValue: totalEventStringValue,

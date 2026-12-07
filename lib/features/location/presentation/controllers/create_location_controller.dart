@@ -131,11 +131,13 @@ class CreateLocationController extends ChangeNotifier{
       id: '',
       name: name,
       createdBy: userId,
-      address: _selectedSuggestion!.fullAddress,
+      city: _selectedSuggestion!.city,
+      state: _selectedSuggestion!.state,
+      osmKey:  _selectedSuggestion!.osmKey,
       latitude: _selectedSuggestion!.latitude,
       district: _selectedSuggestion!.district,
+      address: _selectedSuggestion!.fullAddress,
       longitude: _selectedSuggestion!.longitude,
-      osmKey:  _selectedSuggestion!.osmKey,
       createdAt: DateTime.now(),
     );
 

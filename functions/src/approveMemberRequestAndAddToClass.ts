@@ -37,6 +37,8 @@ export const approveMemberRequestAndAddToClass = functions.https.onCall(
       studentInClassRef.get(),
     ]);
 
+    const classData = classDoc.data();
+
     if (!memberDoc.exists) {
       console.error(`Utilizador ${memberRequestData.memberId} não encontrado.`);
       throw new functions.https.HttpsError(
@@ -45,7 +47,7 @@ export const approveMemberRequestAndAddToClass = functions.https.onCall(
       );
     }
 
-    if (!classDoc.exists) {
+    if (!classDoc.exists || !classData) {
       console.error(`Turma ${memberRequestData.classId} não encontrada.`);
       throw new functions.https.HttpsError(
         "not-found",
@@ -71,17 +73,14 @@ export const approveMemberRequestAndAddToClass = functions.https.onCall(
 
     let currentUserRole = "";
     try {
+      if (!classData) return;
+
       const displaySensitiveData = !!memberData.displaySensitiveData;
 
       // Tratamento para evitar 'undefined' usando fallback para 'null'
       const memberBelt = memberData.belt ?? null;
-      let memberName = memberData.fullName ?? null;
-      let memberNickname = memberData.nickname ?? null;
-
-      if (!displaySensitiveData) {
-        memberName = null;
-        memberNickname = null;
-      }
+      const memberName = memberData.fullName ?? null;
+      const memberNickname = memberData.nickname ?? null;
 
       const batch = db.batch();
 
@@ -97,6 +96,12 @@ export const approveMemberRequestAndAddToClass = functions.https.onCall(
       } else {
         currentUserRole = "student";
       }
+
+      const membersQuantity = classData.membersQuantity + 1;
+
+      batch.update(classReference, {
+        membersQuantity: membersQuantity,
+      });
 
       batch.update(memberReference, {
         userRole: currentUserRole,

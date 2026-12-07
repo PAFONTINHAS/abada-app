@@ -47,3 +47,80 @@ export const abadaBelts: AbadaBelt[] = [
   {belt: "VERMELHA BRANCA", category: "mestre", number: 32},
   {belt: "BRANCA", category: "mestre", number: 33},
 ];
+
+
+export const STATE_TO_REGION: Record<string, string> = {
+  // Sul
+  "PR": "sul",
+  "RS": "sul",
+  "SC": "sul",
+  "Paraná": "sul",
+  "Rio Grande do Sul": "sul",
+  "Santa Catarina": "sul",
+
+  // Sudeste
+  "SP": "sudeste",
+  "RJ": "sudeste",
+  "MG": "sudeste",
+  "ES": "sudeste",
+  "São Paulo": "sudeste",
+  "Rio de Janeiro": "sudeste",
+  "Minas Gerais": "sudeste",
+  "Espírito Santo": "sudeste",
+
+  // Centro-Oeste
+  "MT": "centro_oeste",
+  "MS": "centro_oeste",
+  "GO": "centro_oeste",
+  "DF": "centro_oeste",
+  "Mato Grosso": "centro_oeste",
+  "Mato Grosso do Sul": "centro_oeste",
+  "Goiás": "centro_oeste",
+  "Distrito Federal": "centro_oeste",
+
+  // Nordeste
+  "BA": "nordeste",
+  "PE": "nordeste",
+  "CE": "nordeste",
+  "RN": "nordeste",
+  "PB": "nordeste",
+  "MA": "nordeste",
+  "AL": "nordeste",
+  "SE": "nordeste",
+  "PI": "nordeste",
+  "Bahia": "nordeste",
+  "Pernambuco": "nordeste",
+  "Ceará": "nordeste",
+  "Rio Grande do Norte": "nordeste",
+  "Paraíba": "nordeste",
+  "Maranhão": "nordeste",
+  "Alagoas": "nordeste",
+  "Sergipe": "nordeste",
+  "Piauí": "nordeste",
+
+  // Norte
+  "AM": "norte",
+  "PA": "norte",
+  "AC": "norte",
+  "RR": "norte",
+  "RO": "norte",
+  "AP": "norte",
+  "TO": "norte",
+  "Amazonas": "norte",
+  "Pará": "norte",
+  "Acre": "norte",
+  "Roraima": "norte",
+  "Rondônia": "norte",
+  "Amapá": "norte",
+  "Tocantins": "norte",
+};
+
+export const GRADUATED_CATEGORIES = new Set([
+  "graduado",
+  "instrutor",
+  "professor",
+  "instrutor baobá",
+  "professor baobá",
+  "mestrando",
+  "mestre",
+]);

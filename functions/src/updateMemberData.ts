@@ -51,14 +51,9 @@ export const updateMemberData = functions.firestore
         .collection("students").doc(userId);
 
       const belt = after.belt;
-      let name = after.fullName;
-      let userNickname = after.nickname;
+      const name = after.fullName;
+      const userNickname = after.nickname;
       const displaySensitiveData : boolean = after.displaySensitiveData;
-
-      if (!displaySensitiveData) {
-        userNickname = null;
-        name = null;
-      }
 
       await classDocument.update({
         belt: belt,

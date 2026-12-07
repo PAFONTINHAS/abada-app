@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:sistema_abada_capoeira/features/metrics/presentation/pages/metrics_page.dart';
+import 'package:sistema_abada_capoeira/features/regional_metrics/presentation/pages/regional_metrics_page.dart';
 
 class MetricsRoutes {
 
@@ -8,7 +8,7 @@ class MetricsRoutes {
   static final route = GoRoute(
     path: '/metrics',
     builder: (context, state){
-      return MetricsPage();
+      return RegionalMetricsPage();
     },
   );
 

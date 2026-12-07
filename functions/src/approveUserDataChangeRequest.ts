@@ -32,7 +32,7 @@ export const approveUserDataChangeRequest = functions.https.onCall(
       const userId = data.userId;
       const newBelt = data.newBelt;
       const newNickname = data.newNickname;
-      const userReference = await db.collection("users").doc(userId);
+      const userReference = db.collection("users").doc(userId);
 
       batch.update(userReference, {
         belt: newBelt,

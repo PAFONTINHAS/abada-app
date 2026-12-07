@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_controller.dart';
 import 'approve_request_dialog_widget.dart';
 import 'reject_request_dialog_widget.dart';
 import 'package:sistema_abada_capoeira/shared/dialogs/action_success_dialog_widget.dart';
@@ -64,7 +65,19 @@ class MembershipRequestItemWidget extends StatelessWidget {
         onConfirm: () => _handleAction(
           resultContext,
           controller,
-          () => controller.approve(request, professorId),
+          () async{
+            
+            final success = await controller.approve(request, professorId);
+
+            if(success && context.mounted){
+
+              final classController = context.read<ClassController>();
+
+              await classController.updateLectureClass(request.classId);
+            }
+
+            return success;
+          }
         ),
       ),
     );

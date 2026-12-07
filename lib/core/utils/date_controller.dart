@@ -1,6 +1,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 
 class DateController{
 
@@ -92,5 +93,41 @@ class DateController{
     }
   }
 
+  static bool isSameDayAndMonth(DateTime firstDate, DateTime secondDate){
+    return firstDate.day == secondDate.day && firstDate.month == secondDate.month;
+  }
+  
+  static bool isSameHourAndMinute(DateTime firstDate, DateTime secondDate){
+    return firstDate.hour == secondDate.hour && firstDate.minute == secondDate.minute;
+  }
+
+  static bool isSecondDateEarlierThanFirstDate(DateTime firstDate, DateTime secondDate){
+
+
+    if(secondDate.isBefore(firstDate)){
+      LoggingService.displayInfo("Segunda data vem antes da primeira data");
+    }
+    return secondDate.isBefore(firstDate);
+  }
+
+  static bool isSecondDateEqualsToFirstDate(DateTime firstDate, DateTime secondDate){
+
+    LoggingService.displayInfo('''
+
+      First Date: ${firstDate.toString()}
+      Second Date: ${secondDate.toString()}
+
+
+    ''');
+
+    if(isSameHourAndMinute(firstDate, secondDate)){
+      LoggingService.displayInfo("Segunda data tem a mesma hora e minuto que a primeira data");
+    }
+    if(isSameDayAndMonth(firstDate, secondDate)){
+      LoggingService.displayInfo("Segunda data tem o mesmo dia que a primeira data");
+    }
+
+    return isSameDayAndMonth(firstDate, secondDate) && isSameHourAndMinute(firstDate, secondDate); 
+  }
 }
 

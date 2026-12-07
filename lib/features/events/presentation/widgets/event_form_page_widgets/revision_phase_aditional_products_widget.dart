@@ -10,15 +10,26 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
     super.key,
     required this.eventValue,
     required this.products,
+    required this.ticketsAcquired,
+    required this.ticketsAvailable,
+
   });
 
   final String eventValue;
+  final int? ticketsAcquired;
+  final String ticketsAvailable;
   final List<EventProductItem> products;
 
   @override
   Widget build(BuildContext context) {
 
     bool isFree = eventValue == "0.00";
+
+    int acquiredTickets = 0;
+
+    if(ticketsAcquired != null){
+      acquiredTickets = int.parse(ticketsAvailable) - ticketsAcquired!;
+    }
 
     return SectionDetailCardWidget(
       title: "Investimento & Produtos",
@@ -28,6 +39,17 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
           label: "Valor da Inscrição",
           value: isFree ? 'GRATUITO' : MaskFormatter.convertToReais(eventValue),
         ),
+
+        RevisionPhaseInfoRowWidget(
+          label: "Ingressos Totais",
+          value: "$ticketsAvailable ingressos",
+        ),
+        
+        if(ticketsAcquired != null)
+          RevisionPhaseInfoRowWidget(
+            label: "Ingressos Disponíveis",
+            value: acquiredTickets > 0 ? "$acquiredTickets ingressos" : "Esgotado",
+          ),
         const Divider(height: 20, color: ColorConstants.borderColor),
         const Text(
           "Produtos Cadastrados",
@@ -52,7 +74,7 @@ class RevisionPhaseAditionalProductsWidget extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: products.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final product = products[index];
               return Container(

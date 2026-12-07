@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class MetricsPage extends StatelessWidget {
-  const MetricsPage({super.key});
+class MembershipRequestFollowUpWidget extends StatelessWidget {
+  const MembershipRequestFollowUpWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

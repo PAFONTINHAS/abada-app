@@ -24,61 +24,50 @@ class ChangeRequestStatusWidget extends StatelessWidget {
     }
 
     if (request == null) {
-      return Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF5F3FF),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFE7E2FF)),
-        ),
-        child: const Text(
-          'Nenhuma solicitação de alteração registrada até o momento.',
-          style: TextStyle(
-            color: Color(0xFF5B4A8A),
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      );
+      return SizedBox.shrink();
     }
 
     final label = _statusLabel(request);
     final color = _statusColor(request);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.withAlpha((255 * 0.12).round()),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withAlpha((255 * 0.5).round())),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Status da solicitação',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-          ),
-          if (request.newBelt != null || request.newNickname != null) ...[
-            const SizedBox(height: 6),
+    if(request.status != ProfileChangeRequestStatus.approved){
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: color.withAlpha((255 * 0.12).round()),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withAlpha((255 * 0.5).round())),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
-              _changesSummary(request),
-              style: const TextStyle(fontSize: 12, color: Colors.black54),
+              'Status da solicitação',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
             ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+            ),
+            if (request.newBelt != null || request.newNickname != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                _changesSummary(request),
+                style: const TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+            ],
           ],
-        ],
-      ),
-    );
+        ),
+      );
+    }
+
+    return SizedBox.shrink();
   }
 
   String _statusLabel(ProfileChangeRequestEntity request) {

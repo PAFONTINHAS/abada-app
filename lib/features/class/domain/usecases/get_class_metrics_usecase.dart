@@ -8,12 +8,10 @@ class GetClassMetricsUsecase {
     ClassEntity classEntity, {
     required String currentUserId,
   }) {
-    final isClassProfessor =
-        currentUserId == classEntity.professor.professorId;
+    
+    final isClassProfessor = currentUserId == classEntity.professor.professorId;
     final visibleStudentNameIds = classEntity.members
-        .where(
-          (student) => isClassProfessor || student.displaySensitiveData,
-        )
+        .where((student) => isClassProfessor || student.displaySensitiveData)
         .map((student) => student.studentId)
         .toSet();
     final beltOrder = {
@@ -22,10 +20,10 @@ class GetClassMetricsUsecase {
     };
     final orderedStudents = List<ClassMemberEntity>.from(classEntity.members)
       ..sort((first, second) {
-        final firstBeltOrder =
-            beltOrder[first.belt.trim().toUpperCase()] ?? -1;
-        final secondBeltOrder =
-            beltOrder[second.belt.trim().toUpperCase()] ?? -1;
+
+        final firstBeltOrder = beltOrder[first.belt.trim().toUpperCase()] ?? -1;
+        final secondBeltOrder = beltOrder[second.belt.trim().toUpperCase()] ?? -1;
+        
         final beltComparison = secondBeltOrder.compareTo(firstBeltOrder);
 
         if (beltComparison != 0) return beltComparison;

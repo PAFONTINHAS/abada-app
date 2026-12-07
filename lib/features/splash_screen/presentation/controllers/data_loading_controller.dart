@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_controller.dart';
@@ -9,6 +10,7 @@ import 'package:sistema_abada_capoeira/features/events/presentation/controllers/
 import 'package:sistema_abada_capoeira/features/events/presentation/controllers/user_event_subscription_controller.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/controllers/membership_validation_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/pending_profile_change_requests_controller.dart';
+import 'package:sistema_abada_capoeira/features/regional_metrics/presentation/controllers/regional_metrics_controller.dart';
 
 class DataLoadingController extends ChangeNotifier {
   double _progress = 0.0;
@@ -108,16 +110,32 @@ class DataLoadingController extends ChangeNotifier {
     eventsController.clearTemporarySubscriptionsList();
   }
 
-  Future<void> fetchUserLocation(LocationController locationController) async {
+  Future<void> fetchUserLocation(LocationController locationController, RegionalMetricsController metricsController, UserRole role) async {
     await locationController.getUserLocation();
+
+
+    if(role.isCoordinator && locationController.userLocationEntity != null){
+
+      final userState = locationController.userLocationEntity!.state;
+
+      if(userState != null){
+
+        LoggingService.displayInfo("Carregando métricas do usuário");
+        metricsController.getRegionalMetrics(userState);
+      }
+    }
   }
 
-  Future<void> finishSplash(
-    AuthController authController,
-    UserRole userRole,
-  ) async {
+  Future<void> fetchRegionalMetrics(RegionalMetricsController regionalMetricsController, String userState) async{
+
+    regionalMetricsController.getRegionalMetrics(userState);
+
+  }
+
+  Future<void> finishSplash(AuthController authController, UserRole userRole) async {
     nextStep();
 
     authController.setAuthenticatedUser(role: userRole);
   }
+
 }

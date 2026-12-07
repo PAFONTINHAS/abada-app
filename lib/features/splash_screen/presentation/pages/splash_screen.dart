@@ -12,6 +12,7 @@ import 'package:sistema_abada_capoeira/features/profile/presentation/controllers
 import 'package:sistema_abada_capoeira/features/location/presentation/controllers/location_controller.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/controllers/event_requests_controller.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/controllers/user_event_subscription_controller.dart';
+import 'package:sistema_abada_capoeira/features/regional_metrics/presentation/controllers/regional_metrics_controller.dart';
 import 'package:sistema_abada_capoeira/features/splash_screen/presentation/controllers/data_loading_controller.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/controllers/membership_validation_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/pending_profile_change_requests_controller.dart';
@@ -37,21 +38,14 @@ class _SplashScreenState extends State<SplashScreen> {
     final AuthController authController = context.read<AuthController>();
     final ClassController classController = context.read<ClassController>();
     final EventsController eventsController = context.read<EventsController>();
-    final ProfileController profileController = context
-        .read<ProfileController>();
-    final LocationController locationController = context
-        .read<LocationController>();
-    final DataLoadingController dataLoadingController = context
-        .read<DataLoadingController>();
-    final EventRequestsController eventRequestsController = context
-        .read<EventRequestsController>();
-    final UserEventSubscriptionController eventSubscriptionController = context
-        .read<UserEventSubscriptionController>();
-    final MembershipValidationController membershipValidationController =
-        context.read<MembershipValidationController>();
-    final PendingProfileChangeRequestsController
-    pendingProfileChangeRequestsController = context
-        .read<PendingProfileChangeRequestsController>();
+    final ProfileController profileController = context.read<ProfileController>();
+    final LocationController locationController = context.read<LocationController>();
+    final DataLoadingController dataLoadingController = context.read<DataLoadingController>();
+    final EventRequestsController eventRequestsController = context.read<EventRequestsController>();
+    final RegionalMetricsController regionalMetricsController = context.read<RegionalMetricsController>();
+    final UserEventSubscriptionController eventSubscriptionController = context.read<UserEventSubscriptionController>();
+    final MembershipValidationController membershipValidationController = context.read<MembershipValidationController>();
+    final PendingProfileChangeRequestsController pendingProfileChangeRequestsController = context.read<PendingProfileChangeRequestsController>();
 
     final User? user = authController.user;
 
@@ -62,18 +56,28 @@ class _SplashScreenState extends State<SplashScreen> {
     LoggingService.displayEntityId("Id do usuário: ${user.uid}");
 
     try {
+
+
+      classController.cleanController();
+      eventRequestsController.cleanController();
+
       await dataLoadingController.fetchUserData(
         authController,
-        profileController,
-      );
-      await dataLoadingController.fetchAttendedClasses(
-        classController,
         profileController,
       );
 
       final userRole = profileController.userProfile.role;
 
-      dataLoadingController.fetchUserLocation(locationController);
+      if(!userRole.isUnvalidatedUser) {
+        dataLoadingController.fetchUserLocation(locationController, regionalMetricsController, userRole);
+      }
+      
+      await dataLoadingController.fetchAttendedClasses(
+        classController,
+        profileController,
+      );
+
+
 
       await Future.wait([
         dataLoadingController.fetchEvents(
@@ -99,7 +103,10 @@ class _SplashScreenState extends State<SplashScreen> {
           dataLoadingController.fetchEventCreationRequests(
             eventRequestsController,
           ),
+
       ]);
+
+
 
       if (userRole == UserRole.unknown) {
         throw Exception("Papel de Usuário não reconhecido");

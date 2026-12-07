@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_request_entity.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/widgets/event_details_page_widgets/read_only_event_bottom_navigation_bar_widget.dart';
@@ -48,8 +47,10 @@ class EventBottomNavigationBarWidget extends StatelessWidget {
         request != null &&
         controller.canDecide(request!.requestId, eventEntity!.eventId);
 
+    bool ticketsSoldOut = eventEntity!.ticketsAcquired != null && eventEntity!.ticketsAcquired! >= eventEntity!.ticketsAvailable; 
 
-    if(isSubscriptionAllowed && !analyseEventDetails) return EventDetailsSubscriptionBottomButtonWidget(controller: controller);
+
+    if(isSubscriptionAllowed && !analyseEventDetails) return EventDetailsSubscriptionBottomButtonWidget(controller: controller, ticketsSoldOut: ticketsSoldOut);
 
     if(isRevisionAllowed) return EventDetailsRevisionBottomWidget(controller: controller, request: request!);
 

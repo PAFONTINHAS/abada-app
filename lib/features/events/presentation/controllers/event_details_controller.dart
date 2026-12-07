@@ -73,8 +73,7 @@ class EventDetailsController extends ChangeNotifier {
 
       // Verifica a solicitação, quando informada.
       if (requestId != null) {
-        final requestResult =
-            await _getEventRequestByIdUsecase.call(requestId);
+        final requestResult = await _getEventRequestByIdUsecase.call(requestId);
 
         String? requestError;
         bool isValidRequest = false;

@@ -9,6 +9,7 @@ import 'package:sistema_abada_capoeira/features/profile/domain/usecases/get_chan
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/get_current_user_profile_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/get_graduation_history_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/request_belt_nickname_change_usecase.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/usecases/update_display_sensitive_data_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/update_info_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/upload_profile_photo_usecase.dart';
 import 'package:sistema_abada_capoeira/features/profile/domain/usecases/deactivate_account_usecase.dart';
@@ -28,27 +29,19 @@ class ProfileProviders {
     profileRemoteDatasource,
   );
 
-  static final UpdateProfileInfoUseCase updateProfileInfoUseCase =
-      UpdateProfileInfoUseCase(profileRepository);
-  static final DeactivateAccountUseCase deactivateAccountUseCase =
-      DeactivateAccountUseCase(profileRepository);
-  static final GetChangeRequestsUseCase getChangeRequestsUseCase =
-      GetChangeRequestsUseCase(profileRepository);
-  static final UploadProfilePhotoUsecase uploadProfilePhotoUsecase =
-      UploadProfilePhotoUsecase(profileRepository);
-  static final DecideChangeRequestUseCase decideChangeRequestUseCase =
-      DecideChangeRequestUseCase(profileRepository);
-  static final GetGraduationHistoryUsecase getGraduationHistoryUsecase =
-      GetGraduationHistoryUsecase(profileRepository);
-  static final GetCurrentUserProfileUsecase getCurrentUserProfileUsecase =
-      GetCurrentUserProfileUsecase(profileRepository);
-  static final RequestBeltNicknameChangeUseCase
-  requestBeltNicknameChangeUseCase = RequestBeltNicknameChangeUseCase(
+  static final UpdateProfileInfoUseCase updateProfileInfoUseCase = UpdateProfileInfoUseCase(profileRepository);
+  static final DeactivateAccountUseCase deactivateAccountUseCase = DeactivateAccountUseCase(profileRepository);
+  static final GetChangeRequestsUseCase getChangeRequestsUseCase = GetChangeRequestsUseCase(profileRepository);
+  static final UploadProfilePhotoUsecase uploadProfilePhotoUsecase = UploadProfilePhotoUsecase(profileRepository);
+  static final DecideChangeRequestUseCase decideChangeRequestUseCase = DecideChangeRequestUseCase(profileRepository);
+  static final GetGraduationHistoryUsecase getGraduationHistoryUsecase = GetGraduationHistoryUsecase(profileRepository);
+  static final GetCurrentUserProfileUsecase getCurrentUserProfileUsecase = GetCurrentUserProfileUsecase(profileRepository);
+  static final RequestBeltNicknameChangeUseCase requestBeltNicknameChangeUseCase = RequestBeltNicknameChangeUseCase(
     profileRepository,
   );
-  static final GetPendingProfileChangeRequestsUseCase
-  getPendingProfileChangeRequestsUseCase =
-      GetPendingProfileChangeRequestsUseCase(profileRepository);
+
+  static final UpdateDisplaySensitiveDataUsecase updateDisplaySensitiveDataUsecase = UpdateDisplaySensitiveDataUsecase(profileRepository);
+  static final GetPendingProfileChangeRequestsUseCase getPendingProfileChangeRequestsUseCase =GetPendingProfileChangeRequestsUseCase(profileRepository);
 
   static final ProfileController profileController = ProfileController(
     getCurrentUserProfileUsecase,
@@ -56,6 +49,7 @@ class ProfileProviders {
     uploadProfilePhotoUsecase,
     requestBeltNicknameChangeUseCase,
     deactivateAccountUseCase,
+    updateDisplaySensitiveDataUsecase
   );
 
   static final RequestStatusController requestStatusController =

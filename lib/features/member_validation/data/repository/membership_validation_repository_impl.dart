@@ -54,4 +54,11 @@ class MembershipValidationRepositoryImpl implements MembershipValidationReposito
   Future<Either<Failure, void>> createMembershipRequest(MembershipRequest request) async {
     return await remoteDataSource.createMembershipRequest(request);
   }
+
+  @override
+  Future<Either<Failure, MembershipRequest?>> getRequestByUserId(String userId) async{
+    return await remoteDataSource.getRequestByUserId(userId);
+  }
+
+
 }

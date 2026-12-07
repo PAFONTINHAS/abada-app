@@ -53,6 +53,7 @@ class ProfileFormController extends ChangeNotifier {
 
   bool get isInitialized => _initialized;
   bool get canEditBeltAndNicknameDirectly =>
+      _profileController.userProfile.role.isUnvalidatedUser ||
       _profileController.userProfile.role.isProfessor ||
       _profileController.userProfile.role.isCoordinator;
 
