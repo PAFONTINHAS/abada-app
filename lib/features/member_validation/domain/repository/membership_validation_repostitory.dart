@@ -27,4 +27,7 @@ abstract class MembershipValidationRepository {
     //ação que informa que o membro fez as correções
     //e que a solicitação deve voltar para o prof
   Future<Either<Failure, void>> createMembershipRequest (MembershipRequest request);
+
+  Future<Either<Failure, MembershipRequest?>> getRequestByUserId(String userId);
+
 }

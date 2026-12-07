@@ -18,6 +18,9 @@ abstract class MembershipValidationRemoteDataSource {
 
   Future<Either<Failure, void>> rejectRequest(GenericRequestUpdateParameters params);
 
+  Future<Either<Failure, MembershipRequest?>> getRequestByUserId(String userId);
+
+
   Future<Either<Failure, void>> markRequestAsUpdated(
     GenericRequestUpdateParameters params,
   );

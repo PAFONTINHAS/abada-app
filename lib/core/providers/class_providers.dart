@@ -2,12 +2,14 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:sistema_abada_capoeira/core/providers/membership_validation_providers.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/repository/class_repository.dart';
+import 'package:sistema_abada_capoeira/features/class/domain/usecases/create_class_entry_request_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_by_id_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_class_members_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/update_class_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/create_class_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/data/repository/class_repository_impl.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_controller.dart';
+import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_entry_controller.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_migration_controller.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_attended_classes_usecase.dart';
 import 'package:sistema_abada_capoeira/features/class/domain/usecases/get_lectured_classes_usecase.dart';
@@ -34,8 +36,9 @@ class ClassProviders {
   static final GetClassMembersUsecase getClassMembersUsecase = GetClassMembersUsecase(classRepository);
   static final GetAttendedClassesUsecase getAttendedClassesUsecase = GetAttendedClassesUsecase(classRepository);
   static final GetLecturedClassesUsecase getLecturedClassesUsecase = GetLecturedClassesUsecase(classRepository);
-  static final RemoveStudentFromClassUsecase removeStudentFromClassUsecase = RemoveStudentFromClassUsecase(classRepository);
   static final GetClassesForLocationUsecase getClassesForLocationUsecase = GetClassesForLocationUsecase(classRepository);
+  static final RemoveStudentFromClassUsecase removeStudentFromClassUsecase = RemoveStudentFromClassUsecase(classRepository);
+  static final CreateClassEntryRequestUsecase createClassEntryRequestUsecase = CreateClassEntryRequestUsecase(MembershipValidationProviders.repository);
   static final CreateClassMigrationRequestUsecase migrateClassUsecase = CreateClassMigrationRequestUsecase(
     classRepository,
     MembershipValidationProviders.repository,
@@ -59,5 +62,6 @@ class ClassProviders {
     ChangeNotifierProvider(
       create: (_) => ClassMigrationController(migrateClassUsecase),
     ),
+    ChangeNotifierProvider(create: (_) => ClassEntryController(createClassEntryRequestUsecase))
   ];
 }

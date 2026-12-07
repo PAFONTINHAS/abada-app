@@ -21,11 +21,13 @@ class DashboardRequestsSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final totalRequests = memberEntryRequests.length + profileChangeRequests.length;
-    final visibleRequests = totalRequests > 3 ? 3 : totalRequests;
-
     return Consumer<MembershipValidationController>(
       builder: (context, controller, child) {
+
+        final requestsList = controller.requests;
+        final totalRequests = requestsList.length + profileChangeRequests.length;
+        final visibleRequests = totalRequests > 3 ? 3 : totalRequests;
+
         return Container(
           clipBehavior: Clip.antiAlias,
           height: 250,
@@ -46,22 +48,22 @@ class DashboardRequestsSectionWidget extends StatelessWidget {
               : ListView.builder(
                   itemCount: visibleRequests,
                   padding: EdgeInsets.zero,
-                  itemBuilder: (context, index) => _buildRequestCard(index),
+                  itemBuilder: (context, index) => _buildRequestCard(index, requestsList),
                 ),
         );
       },
     );
   }
 
-  Widget _buildRequestCard(int index) {
-    if (index < memberEntryRequests.length) {
+  Widget _buildRequestCard(int index, List<MembershipRequest> requestsList) {
+    if (index < requestsList.length) {
       return MembershipRequestItemWidget(
-        request: memberEntryRequests[index],
+        request: requestsList[index],
         professorId: professorId,
       );
     }
 
-    final profileIndex = index - memberEntryRequests.length;
+    final profileIndex = index - requestsList.length;
     return ProfileChangeRequestItemWidget(
       request: profileChangeRequests[profileIndex],
     );

@@ -1,4 +1,6 @@
 //entidade preparada para conversar com o Firebase.
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../../domain/entities/membership_request.dart';
 import '../../domain/entities/membership_request_status.dart';
 
@@ -7,6 +9,7 @@ class MembershipRequestModel extends MembershipRequest {
     super.updatedAt,
     super.changeReason,
     super.rejectionReason,
+    super.migrationReason,
 
     required super.id, //super significa = herda da classe pai
     required super.status,
@@ -20,44 +23,28 @@ class MembershipRequestModel extends MembershipRequest {
     required super.memberNickname,
   });
 
-  factory MembershipRequestModel.fromMap(
-    //cria um construtor nomeado chamado fromMap,
-    //fromMap pega os dados do firebase/map (List<Map<chave,valor>>)
-    //e transforma map em obj para o flutter conseguir entender
-    //map                               em         obj
-    // {                                ->        MembershipRequestModel(
-    // 'memberId': '123',               ->         memberId: '123',
-    // 'professorId': '456',            ->         professorId: '456',
-    // 'belt': 'Amarela',               ->         belt: 'Amarela',
-    // }                                ->          )
-    String id,
+  factory MembershipRequestModel.fromMap(DocumentSnapshot doc)
+  {
 
-    //recebe o id da solicitação
-    //id é separado dos outros atributos
-    Map<String, dynamic> map,
-    //recebe os dados da solicitação em formato de map. <chave, valor> texto e !=tipos
-  ) {
+    final data = doc.data() as Map<String, dynamic>;
+
     return MembershipRequestModel(
-      id: id, //nome atributo : string id declarada
-      memberId:
-          map['memberId'], //procura no obj map, o valor 'memberId' da chave memberId
-      professorId: map['professorId'],
-      classId: map['classId'],
+      id: doc.id, //nome atributo : string id declarada
+      memberId: data['memberId'], //procura no obj map, o valor 'memberId' da chave memberId
+      professorId: data['professorId'],
+      classId: data['classId'],
       status: MembershipRequestStatus.values.byName(
-        //values pega o valor e byName procura num enum o nome do atributo
-        map['status'], //procura no obj map um valor 'status'
+        data['status'], //procura no obj map um valor 'status'
       ),
-      className: map['className'],
-      memberName: map['memberName'],
-      memberNickname: map['memberNickname'],
-      rejectionReason: map['rejectionReason'],
-      changeReason: map['changeReason'],
-      requestedAt: map['requestedAt'].toDate(),
-      //converte uma data que veio do Firebase do tipo Timestamp para o tipo DateTime do Dart.
-      updatedAt: map['updatedAt']?.toDate(),
-      memberBelt: map['memberBelt'],
-      //se updatedAt não for null, execute toDate, se for null deixe como está.
-      //pq pode ser que não houve uma correção de apelido ou corda
+      className: data['className'],
+      memberName: data['memberName'],
+      memberNickname: data['memberNickname'],
+      migrationReason: data['migrationReason'],
+      rejectionReason: data['rejectionReason'],
+      changeReason: data['changeReason'],
+      requestedAt: data['requestedAt'].toDate(),
+      updatedAt: data['updatedAt']?.toDate(),
+      memberBelt: data['memberBelt'],
     );
   }
 
@@ -75,6 +62,7 @@ class MembershipRequestModel extends MembershipRequest {
       requestedAt: request.requestedAt,
       changeReason: request.changeReason,
       memberNickname: request.memberNickname,
+      migrationReason: request.migrationReason,
       rejectionReason: request.rejectionReason,
     );
   }
@@ -98,6 +86,7 @@ class MembershipRequestModel extends MembershipRequest {
       'updatedAt': updatedAt,
       'className': className,
       'memberName': memberName,
+      'migrationReason': migrationReason,
       'memberNickname': memberNickname,
       'memberBelt': memberBelt,
     };
