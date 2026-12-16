@@ -9,6 +9,7 @@ import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/au
 import 'package:sistema_abada_capoeira/features/class/presentation/pages/professor_classes_page.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/pages/create_or_edit_class_page.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/pages/membership_requests_page.dart';
+import 'package:sistema_abada_capoeira/features/waiting_layer/presentation/pages/request_class_entry_page.dart';
 
 class ClassRoutes {
   ClassRoutes._();
@@ -36,6 +37,14 @@ class ClassRoutes {
 
           return StudentClassPage(selectedClass: classEntity);
         },
+      ),
+
+      GoRoute(
+        path: 'request_class_entry',
+        builder: (context, state){
+
+          return RequestClassEntryPage();
+        }
       ),
 
       GoRoute(

@@ -6,7 +6,7 @@ import 'package:sistema_abada_capoeira/core/utils/generator.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
 import 'package:sistema_abada_capoeira/core/requests/domain/entities/generic_request_status.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/usecases/standard_event_usecase.dart';
-import 'package:sistema_abada_capoeira/features/events/domain/validators/create_event_request_usecase_validator.dart';
+import 'package:sistema_abada_capoeira/features/events/domain/validators/create_event_usecase_validator.dart';
 
 class ResubmitEventRequestUsecase extends StandardEventUsecase {
   ResubmitEventRequestUsecase(super.eventRepository);
@@ -28,7 +28,7 @@ class ResubmitEventRequestUsecase extends StandardEventUsecase {
     String? uploadedImage;
 
     // Valida os dados antes de realizar qualquer upload.
-    final validationMessage = CreateEventRequestUsecaseValidator.validate(
+    final validationMessage = CreateEventUsecaseValidator.validate(
       updatedEvent,
     );
 

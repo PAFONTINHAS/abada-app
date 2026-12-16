@@ -120,13 +120,13 @@ class MembershipRequestCardWidget extends StatelessWidget {
                   backgroundColor: Colors.red.shade50,
                   onPressed: onReject,
                 ),
-                const SizedBox(width: 12),
-                ActionButtonWidget(
-                  icon: Icons.edit_outlined,
-                  iconColor: Colors.orange,
-                  backgroundColor: Colors.orange.shade50,
-                  onPressed: onRequestChanges,
-                ),
+                // const SizedBox(width: 12),
+                // ActionButtonWidget(
+                //   icon: Icons.edit_outlined,
+                //   iconColor: Colors.orange,
+                //   backgroundColor: Colors.orange.shade50,
+                //   onPressed: onRequestChanges,
+                // ),
                 const SizedBox(width: 12),
                 ActionButtonWidget(
                   icon: Icons.check,

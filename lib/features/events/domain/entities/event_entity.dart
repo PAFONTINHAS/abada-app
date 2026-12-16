@@ -17,11 +17,13 @@ class EventEntity {
     required this.eventCreatorId,
     required this.eventEndingDate,
     required this.eventDescription,
+    required this.ticketsAvailable,
     required this.eventCreatorNickname,
 
     this.eventImagePath,
     this.selectedClassId,
     this.selectedMembersId,
+    this.ticketsAcquired = 0,
     this.eventActive = false,
     this.finishedEvent = false,
   });
@@ -44,6 +46,10 @@ class EventEntity {
   final bool eventActive;
   final bool finishedEvent;
   final EventType eventType;
+  
+  final int? ticketsAcquired;
+  final int ticketsAvailable;
+
   final DateTime eventInitDate;
   final DateTime eventEndingDate;
   final Set<String>? selectedMembersId;
@@ -60,15 +66,17 @@ class EventEntity {
     bool? eventActive,
     String? eventValue,
     bool? finishedEvent,
+    int? ticketsAcquired,
     EventType? eventType,
     String? eventLocation,
+    int? ticketsAvailable,
     String? eventImagePath,
-    bool clearEventImage = false,
     String? eventCreatorId,
     String? selectedClassId,
     DateTime? eventInitDate,
     String? eventDescription,
     DateTime? eventEndingDate,
+    bool clearEventImage = false,
     String? eventCreatorNickname,
     Set<String>? selectedMembersId,
     List<EventProductItem>? products,
@@ -88,8 +96,10 @@ class EventEntity {
       eventInitDate:        eventInitDate        ?? this.eventInitDate,
       eventLocation:        eventLocation        ?? this.eventLocation,
       eventCreatorId:       eventCreatorId       ?? this.eventCreatorId,
+      ticketsAcquired:      ticketsAcquired      ?? this.ticketsAcquired,
       selectedClassId:      selectedClassId      ?? this.selectedClassId,
       eventEndingDate:      eventEndingDate      ?? this.eventEndingDate,
+      ticketsAvailable:     ticketsAvailable     ?? this.ticketsAvailable,
       eventDescription:     eventDescription     ?? this.eventDescription,
       selectedMembersId:    selectedMembersId    ?? this.selectedMembersId,
       eventCreatorNickname: eventCreatorNickname ?? this.eventCreatorNickname,

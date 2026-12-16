@@ -1,5 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:sistema_abada_capoeira/features/events/domain/usecases/create_event_without_request_usecase.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/usecases/get_events_usecase.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/repository/event_repository.dart';
 import 'package:sistema_abada_capoeira/features/events/data/repository/event_repository_impl.dart';
@@ -60,6 +61,7 @@ class EventProviders {
   static final RequestEventChangesUsecase requestEventChangesUsecase = RequestEventChangesUsecase(eventRepository);
   static final GetEventSubscriptionsUsecase getEventSubscriptionsUsecase = GetEventSubscriptionsUsecase(eventRepository);
   static final SubscribeMinorToEventUsecase subscribeMinorToEventUsecase = SubscribeMinorToEventUsecase(eventRepository);
+  static final CreateEventWithoutRequestUsecase createEventWithoutRequestUsecase = CreateEventWithoutRequestUsecase(eventRepository);
   static final ApproveEventCreationRequestUsecase approveEventCreationRequestUsecase = ApproveEventCreationRequestUsecase(eventRepository);
   static final ApproveEventCancelationRequestUsecase approveEventCancelationRequestUsecase = ApproveEventCancelationRequestUsecase(eventRepository);
 
@@ -69,12 +71,12 @@ class EventProviders {
     ChangeNotifierProvider(create: (_) => EventFormProductsController()),
     ChangeNotifierProvider(create: (_) => EventFormGraduationController()),
     ChangeNotifierProvider(create: (_) => UserEventSubscriptionController()),
-    ChangeNotifierProvider(create: (_) => EventsController(getEventsUsecase)),
     ChangeNotifierProvider(create: (_) => EventDetailsSubscriptionController(subscribeToEventUsecase)),
     ChangeNotifierProvider(create: (_) => EventCancellationController(requestEventCancellationUseCase)),
     ChangeNotifierProvider(create: (_) => EventMinorSubscriptionController(subscribeMinorToEventUsecase)),
     ChangeNotifierProvider(create: (_) => GeneralEventSubscriptionsController(getEventSubscriptionsUsecase)),
     ChangeNotifierProvider(create: (_) => CreatedEventsController(getUserEventsUsecase, getEventByIdUsecase)),
+    ChangeNotifierProvider(create: (_) => EventsController(getEventsUsecase, createEventWithoutRequestUsecase)),
     ChangeNotifierProvider(create: (_) => EventDetailsController(getEventByIdUsecase, getEventRequestByIdUsecase)),
     ChangeNotifierProvider(create: (_) => EventRequestSubmissionController(createEventRequestUsecase,resubmitEventRequestUsecase,)),
     ChangeNotifierProvider(

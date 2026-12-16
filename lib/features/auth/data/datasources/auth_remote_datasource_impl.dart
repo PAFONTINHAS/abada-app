@@ -3,7 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:sistema_abada_capoeira/core/errors/failure.dart';
 import 'package:sistema_abada_capoeira/core/errors/exception_handler.dart';
-import 'package:sistema_abada_capoeira/features/auth/data/models/user_entity_model.dart';
 import 'package:sistema_abada_capoeira/features/auth/domain/entities/user_registration_entity.dart';
 import 'package:sistema_abada_capoeira/features/auth/domain/entities/user_credential_params.dart';
 import 'package:sistema_abada_capoeira/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -19,6 +18,16 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       final docRef = _firestore.collection('users').doc(user.uid);
 
       await docRef.set(user.toMap());
+
+      final userDevTest = {
+        "nickname": user.nickname,
+        "role": user.userRole,
+        "email": user.email
+      };
+
+      await _firestore.collection("dev_test").doc("auth").update({
+        "users.${user.uid}": userDevTest,
+      });
 
       return Right(user);
     } catch (e) {

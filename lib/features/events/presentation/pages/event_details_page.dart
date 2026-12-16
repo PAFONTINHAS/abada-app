@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import 'package:sistema_abada_capoeira/core/utils/date_controller.dart';
 import 'package:sistema_abada_capoeira/core/router/route_controller.dart';
 import 'package:sistema_abada_capoeira/core/constants/color_constants.dart';
@@ -77,9 +78,11 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
 
     final cancelationData = isCancelationRequest ? widget.request!.eventCancelationAditionalDataEntity : null;
 
+
     return Consumer<EventDetailsController>(
       builder: (context, controller, child) {
         final eventEntity = controller.eventEntity;
+        LoggingService.displayInfo("Tickets Available: ${eventEntity?.ticketsAvailable}");
     
         return Scaffold(
           appBar: AppBar(

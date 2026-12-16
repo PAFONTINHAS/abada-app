@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sistema_abada_capoeira/core/router/route_controller.dart';
+import 'package:sistema_abada_capoeira/shared/appBar/custom_app_bar_widget.dart';
 import 'package:sistema_abada_capoeira/shared/body/standard_scaffold_body_widget.dart';
 import 'package:sistema_abada_capoeira/shared/section_widgets/section_title_widget.dart';
-import 'package:sistema_abada_capoeira/features/class/domain/entities/class_entity.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/widgets/class_card_widget.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_controller.dart';
-import 'package:sistema_abada_capoeira/shared/appBar/custom_app_bar_widget.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/widgets/class_entry_requests_button_widget.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/widgets/class_local_summary_card_list_widget.dart';
 import 'package:sistema_abada_capoeira/features/member_validation/presentation/controllers/membership_validation_controller.dart';
@@ -16,25 +15,17 @@ class ProfessorClassesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    final classController = context.read<ClassController>();
     final membershipController = context.read<MembershipValidationController>();
 
     final membershipRequests = membershipController.requests;
 
-    final currentAttendedClass = classController.attendedClasses.first;
-
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBarWidget(
-        pageTitle: "Turmas",
-        onNotificationTap: (){} ,
-      ),
+      appBar: CustomAppBarWidget(pageTitle: "Turmas", onNotificationTap: () {}),
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-
           if (membershipRequests.isNotEmpty)
             ClassEntryRequestsButtonWidget(
               onPressed: () =>
@@ -45,51 +36,52 @@ class ProfessorClassesPage extends StatelessWidget {
         ],
       ),
       body: StandardScaffoldBodyWidget(
-        child: Column(
-          children: [
+        child: Consumer<ClassController>(
+          builder: (context, controller, child) {
+            final currentAttendedClass = controller.attendedClasses.first;
+            final double maxListSize =
+                500.0 + controller.lecturedClasses.length + 180;
 
-            const ClassLocalMetricSummaryCardListWidget(),
-            
-            SectionTitleWidget(sectionTitle: "Turma Atual"),
+            final double currentListSize =
+                controller.lecturedClasses.length * 180.0;
 
-            ClassCardWidget(classEntity: currentAttendedClass),
+            final double listSize = (currentListSize > maxListSize)
+                ? maxListSize
+                : currentListSize;
 
-            SectionTitleWidget(
-              sectionTitle: "Minhas Turmas",
-              onPressedTitle: "+ Criar Turma",
-              onPressed: () => RouteController.redirectToCreateClassPage(context: context),
-            ),
+            return Column(
+              children: [
+                const ClassLocalMetricSummaryCardListWidget(),
 
-            Selector<ClassController, List<ClassEntity>>(
-              selector: (_, controller) => controller.lecturedClasses,
-              builder: (_, lecturedClasses, _) {
+                SectionTitleWidget(sectionTitle: "Turma Atual"),
 
-                final double maxListSize = 500.0 + classController.lecturedClasses.length + 180;
+                ClassCardWidget(classEntity: currentAttendedClass),
 
-                final double currentListSize = classController.lecturedClasses.length * 180.0;
+                SectionTitleWidget(
+                  sectionTitle: "Minhas Turmas",
+                  onPressedTitle: "+ Criar Turma",
+                  onPressed: () => RouteController.redirectToCreateClassPage(
+                    context: context,
+                  ),
+                ),
 
-                final double listSize = (currentListSize > maxListSize) ? maxListSize : currentListSize;
-
-                return SizedBox(
+                SizedBox(
                   height: listSize,
                   child: ListView.builder(
                     physics: const ScrollPhysics(),
-                    itemCount: classController.lecturedClasses.length,
+                    itemCount: controller.lecturedClasses.length,
                     itemBuilder: (context, index) {
-                      final lecturedClass =
-                          classController.lecturedClasses[index];
+                      final lecturedClass = controller.lecturedClasses[index];
 
                       return ClassCardWidget(classEntity: lecturedClass);
                     },
                   ),
-                );
-              },
-            )
-                
-          ],
+                ),
+              ],
+            );
+          },
         ),
-
-      )
+      ),
     );
   }
 }

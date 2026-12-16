@@ -11,6 +11,8 @@ class ClassEntityModel extends ClassEntity{
 
   const ClassEntityModel({
     super.members,
+    super.membersQuantity,
+
     required super.classId,
     required super.unitName,
     required super.schedule,
@@ -38,6 +40,7 @@ class ClassEntityModel extends ClassEntity{
       schedule: schedule,
       professor: classProfessorEntity,
       locationAddress: data['locationAddress'],
+      membersQuantity: data['membersQuantity'] ?? 0,
       members: []
     );
   }
@@ -49,7 +52,8 @@ class ClassEntityModel extends ClassEntity{
       schedule: entity.schedule,
       professor: entity.professor,
       locationId: entity.locationId,
-      locationAddress: entity.locationAddress
+      locationAddress: entity.locationAddress,
+      membersQuantity: entity.membersQuantity
     );
   }
 
@@ -60,7 +64,8 @@ class ClassEntityModel extends ClassEntity{
       'locationId': locationId,
       'schedule': schedule.map((data) => data.toMap()).toList(),
       'professor': professor.toMap(),
-      'locationAddress': locationAddress
+      'locationAddress': locationAddress,
+      'membersQuantity': membersQuantity
     };
   }
 
@@ -69,6 +74,7 @@ class ClassEntityModel extends ClassEntity{
     String? classId,
     String? locationId,
     String? unitName,
+    int? membersQuantity,
     String? locationAddress,
     List<ScheduleEntity>? schedule,
     ClassProfessorEntity? professor,
@@ -83,7 +89,8 @@ class ClassEntityModel extends ClassEntity{
       schedule: schedule ?? this.schedule,
       professor: professor ?? this.professor, 
       locationId: locationId ?? this.locationId,
-      locationAddress: locationAddress ?? this.locationAddress
+      locationAddress: locationAddress ?? this.locationAddress,
+      membersQuantity: membersQuantity ?? this.membersQuantity,
     );
 
   }

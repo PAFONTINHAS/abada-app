@@ -18,11 +18,10 @@ class UserProfileModel extends UserProfileEntity {
     required super.currentBelt,
     required super.attendedClasses,
     required super.lecturedClasses,
-    super.city,
-    super.state,
     super.nickname,
     super.photoUrl,
     super.isActive = true,
+    super.displaySensitiveData,
   });
 
   factory UserProfileModel.fromEntity(UserProfileEntity profile) {
@@ -31,10 +30,8 @@ class UserProfileModel extends UserProfileEntity {
       cpf: profile.cpf,
       uid: profile.uid,
       role: profile.role,
-      city: profile.city,
       tusca: profile.tusca,
       email: profile.email,
-      state: profile.state,
       nickname: profile.nickname,
       fullName: profile.fullName,
       isActive: profile.isActive,
@@ -43,6 +40,7 @@ class UserProfileModel extends UserProfileEntity {
       currentBelt: profile.currentBelt,
       attendedClasses: profile.attendedClasses,
       lecturedClasses: profile.lecturedClasses,
+      displaySensitiveData: profile.displaySensitiveData
     );
   }
 
@@ -61,13 +59,12 @@ class UserProfileModel extends UserProfileEntity {
       nickname: data['nickname'] ?? '',
       fullName: data['fullName'] ?? '',
       cpf: data['cpf'] ?? '',
-      city: data['city'] ?? data['cidade'] ?? '',
+      isActive: data['isActive'] ?? true,
       phoneNumber: data['phoneNumber'] ?? data['phone'] ?? '',
-      state: data['uf'] ?? data['state'] ?? data['estado'] ?? '',
       currentBelt: data['currentBeltName'] ?? data['belt'] ?? '',
       attendedClasses: List.from(data['attendedClasses'] ?? []), 
       lecturedClasses: List.from(data['lecturedClasses'] ?? []),
-      isActive: data['isActive'] ?? true,
+      displaySensitiveData: data['displaySensitiveData'],
     );
   }
 
@@ -75,19 +72,18 @@ class UserProfileModel extends UserProfileEntity {
 
     return {
       'cpf': cpf,
+      'email': email,
       'nickname': nickname,
       'fullName': fullName,
-      'email': email,
+      'photoUrl': photoUrl,
+      'isActive': isActive,
+      'userRole': role.name,
+      'tusca': tusca.toMap(),
       'phoneNumber': phoneNumber,
       'currentBeltName': currentBelt,
-      'userRole': role.name,
-      'photoUrl': photoUrl,
-      'tusca': tusca.toMap(),
-      'city': city,
       'attendedClasses': attendedClasses,
       'lecturedClasses': lecturedClasses,
-      'uf': state,
-      'isActive': isActive,
+      'displaySensitiveData': displaySensitiveData
     };
   }
 

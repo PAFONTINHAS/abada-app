@@ -6,14 +6,14 @@ import 'package:sistema_abada_capoeira/features/events/domain/entities/event_ent
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_request_type.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_request_entity.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/usecases/standard_event_usecase.dart';
-import 'package:sistema_abada_capoeira/features/events/domain/validators/create_event_request_usecase_validator.dart';
+import 'package:sistema_abada_capoeira/features/events/domain/validators/create_event_usecase_validator.dart';
 
 class CreateEventRequestUsecase extends StandardEventUsecase{
 
   CreateEventRequestUsecase(super.eventRepository);
 
 
-  Future<Either<Failure, EventRequestEntity>> call(EventEntity eventEntity, File? eventImage) async{
+  Future<Either<Failure, EventRequestEntity>> call(EventEntity eventEntity, File? eventImage, List<EventEntity> createdEvents) async{
 
     EventEntity updatedEvent = eventEntity;
 
@@ -36,9 +36,12 @@ class CreateEventRequestUsecase extends StandardEventUsecase{
       });
     }
 
-    String? validationMessage = CreateEventRequestUsecaseValidator.validate(updatedEvent);
+    String? validationMessage = CreateEventUsecaseValidator.validate(updatedEvent);
+    String? dateAvailabilityValidation = CreateEventUsecaseValidator.validateDateAvailability(updatedEvent, createdEvents);
 
     if(validationMessage != null) return Left(ValidationFailure(validationMessage));
+
+    if(dateAvailabilityValidation != null) return Left(ValidationFailure(dateAvailabilityValidation));
 
     final createEvent = await eventRepository.createEvent(updatedEvent);
 

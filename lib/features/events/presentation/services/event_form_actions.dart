@@ -7,10 +7,12 @@ import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_type.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
 import 'package:sistema_abada_capoeira/core/services/location_service/place_suggestion.dart';
+import 'package:sistema_abada_capoeira/features/events/presentation/controllers/events_controller.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/models/event_phases.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_request_policy.dart';
 import 'package:sistema_abada_capoeira/core/requests/domain/entities/generic_request_status.dart';
 import 'package:sistema_abada_capoeira/features/class/presentation/controllers/class_controller.dart';
+import 'package:sistema_abada_capoeira/features/profile/domain/entities/acess_profile.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/controllers/event_form_controller.dart';
 import 'package:sistema_abada_capoeira/features/events/presentation/controllers/event_form_phases_controller.dart';
@@ -122,6 +124,7 @@ class EventFormActions {
     final locationController = context.read<CreateLocationController>();
     final productsController = context.read<EventFormProductsController>();
     final eventRequestubmissionController = context.read<EventRequestSubmissionController>();
+    final eventController = context.read<EventsController>();
 
     final user = profileController.userProfile;
 
@@ -177,32 +180,56 @@ class EventFormActions {
       LoggingService.displayInfo("Atualizando o evento: ${event.eventId}. Solicitação: ${eventFormController.requestId}");
     }
 
-    final success = isEditing
-      ? await eventRequestubmissionController.resubmitEventRequest(
-          event: event,
-          requestId: eventFormController.requestId,
-          eventImage: eventFormController.eventImage,
-        )
-      : await eventRequestubmissionController.createEventRequest(event, eventFormController.eventImage);
+    bool success;
+
+    if(isEditing){
+      success = await eventRequestubmissionController.resubmitEventRequest(
+        event: event,
+        requestId: eventFormController.requestId,
+        eventImage: eventFormController.eventImage,
+      );
+    } else if(user.role.isCoordinator){
+
+      success = await eventController.createdEventWithoutRequest(event, eventFormController.eventImage);
+
+    } else{
+      success = await eventRequestubmissionController.createEventRequest(event, eventFormController.eventImage, eventController.events);
+    }
 
     if (!context.mounted) return;
 
-    if (success) {
+    if(!success){
+      AppMessageHandler.showError(
+        context,
+        'Erro: ${eventRequestubmissionController.errorMessage}',
+      );
+
+      eventFormController.setSubmitting(false);
+
+      return;
+    }
+
+    if(user.role.isCoordinator){
       AppMessageHandler.showSuccess(
         context,
         isEditing
             ? (eventRequestubmissionController.savedStatus == GenericRequestStatus.updated
                   ? 'Evento corrigido e reenviado com sucesso'
                   : 'Alterações salvas com sucesso')
-            : 'Solicitação de evento criada com sucesso',
+            : 'Evento criado com sucesso',
       );
-      RouteController.redirectToCreatedEventsPage(context: context, redirectionMethod: RedirectionMethod.PUSH_REPLACEMENT);
     } else {
-      AppMessageHandler.showError(
+      AppMessageHandler.showSuccess(
         context,
-        'Erro: ${eventRequestubmissionController.errorMessage}',
+        isEditing
+            ? (eventRequestubmissionController.savedStatus == GenericRequestStatus.updated
+                  ? 'Evento corrigido e reenviado com sucesso'
+                  : 'Alterações salvas com sucesso')
+            : 'Solicitação de evento criado com sucesso',
       );
     }
+
+    RouteController.redirectToCreatedEventsPage(context: context, redirectionMethod: RedirectionMethod.PUSH_REPLACEMENT);
 
     eventFormController.setSubmitting(false);
   }

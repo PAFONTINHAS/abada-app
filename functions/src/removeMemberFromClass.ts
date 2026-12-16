@@ -37,15 +37,17 @@ export const removeMemberFromClass = functions.https.onCall(
       studentInClassRef.get(),
     ]);
 
-    if (!classDoc.exists) {
+    const classData = classDoc.data();
+
+    if (!classDoc.exists || !classData) {
       throw new functions.https.HttpsError(
         "not-found",
         "Turma não encontrada.",
       );
     }
 
-    const classData = classDoc.data();
-    if (classData?.professor?.professorId !== context.auth.uid) {
+
+    if (classData.professor.professorId !== context.auth.uid) {
       throw new functions.https.HttpsError(
         "permission-denied",
         "Apenas o professor da turma pode remover alunos.",
@@ -67,11 +69,17 @@ export const removeMemberFromClass = functions.https.onCall(
         .doc();
 
       batch.set(historyReference, {
-        ...studentInClassDoc.data(),
         studentId: memberRequestData.memberId,
         exitedAt: FieldValue.serverTimestamp(),
       });
+
       batch.delete(studentInClassRef);
+
+      const membersQuantity = classData.membersQuantity - 1;
+
+      batch.update(classReference, {
+        membersQuantity: membersQuantity,
+      });
 
       if (memberDoc.exists) {
         batch.update(memberReference, {

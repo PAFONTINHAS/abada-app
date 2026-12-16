@@ -13,28 +13,26 @@ class UserProfileEntity {
   final UserRole role;
   final TuscaEntity tusca;
   final String? photoUrl;
-  final String city;
   final List<String> attendedClasses;
   final List<String> lecturedClasses;
-  final String state;
   final bool isActive;
+  final bool? displaySensitiveData;
 
   const UserProfileEntity({
-    required this.uid,
+    this.photoUrl,
     this.nickname = '',
+    required this.uid,
     required this.cpf,
     required this.email,
     required this.role,
     required this.tusca,
+    required this.isActive,
     required this.fullName,
     required this.phoneNumber,
     required this.currentBelt,
     required this.lecturedClasses,
     required this.attendedClasses,
-    this.photoUrl,
-    this.city = '',
-    this.state = '',
-    required this.isActive,
+    this.displaySensitiveData,
   });
 
   String get displayName {
@@ -62,15 +60,14 @@ class UserProfileEntity {
     List<String>? attendedClasses,
     List<String>? lecturedClasses,
     bool? isActive,
+    bool? displaySensitiveData,
   }) {
     return UserProfileEntity(
       uid: uid ?? this.uid,
       cpf: cpf ?? this.cpf,
-      city: city ?? this.city,
       role: role ?? this.role,
       tusca: tusca ?? this.tusca,
       email: email ?? this.email,
-      state: state ?? this.state,
       isActive: isActive ?? this.isActive,
       photoUrl: photoUrl ?? this.photoUrl,
       nickname: nickname ?? this.nickname,
@@ -79,6 +76,7 @@ class UserProfileEntity {
       currentBelt: currentBelt ?? this.currentBelt,
       attendedClasses: attendedClasses ?? this.attendedClasses,
       lecturedClasses: lecturedClasses ?? this.lecturedClasses,
+      displaySensitiveData: displaySensitiveData ?? this.displaySensitiveData,
     );
   }
 }

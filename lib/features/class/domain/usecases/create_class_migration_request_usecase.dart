@@ -25,8 +25,8 @@ class CreateClassMigrationRequestUsecase extends StandardClassUsecase{
       memberBelt: migrationRequest.memberBelt,
       memberName: migrationRequest.memberName,
       professorId: classEntryRequest.professorId,
+      migrationReason: migrationRequest.changeReason,
       memberNickname: migrationRequest.memberNickname,
-      changeReason: migrationRequest.changeReason
     );
 
     final sendRequest = await membershipValidationRepository.createMembershipRequest(request);

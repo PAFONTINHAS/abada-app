@@ -1,12 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:sistema_abada_capoeira/core/utils/region_mapper.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_entity.dart';
+import 'package:sistema_abada_capoeira/features/events/domain/usecases/create_event_without_request_usecase.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/usecases/get_events_usecase.dart';
 import 'package:sistema_abada_capoeira/features/events/domain/entities/event_subscription_entity.dart';
 
 class EventsController extends ChangeNotifier{
 
   final GetEventsUsecase _getEventsUsecase;
+  final CreateEventWithoutRequestUsecase _createEventWithoutRequestUsecase;
+
+  EventsController(this._getEventsUsecase, this._createEventWithoutRequestUsecase);
 
   String _selectedRegion = "Todas";
   String get selectedRegion => _selectedRegion;
@@ -44,7 +50,6 @@ class EventsController extends ChangeNotifier{
     return currentFilteredEvents;
   }
 
-  EventsController(this._getEventsUsecase);
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -95,6 +100,35 @@ class EventsController extends ChangeNotifier{
 
     _isLoading = false;
     notifyListeners();
+
+    return success;
+  }
+
+  Future<bool> createdEventWithoutRequest(EventEntity event, File? eventImage) async{
+
+    _isLoading = false;
+    _errorMessage = null;
+
+    final result = await _createEventWithoutRequestUsecase.call(event, eventImage, _events);
+
+    final success = result.fold((failure){
+      _errorMessage = failure.message;
+      return false;
+    }, (createdEvent){
+
+      final updatedEventsList = List<EventEntity>.from(_events);
+
+      updatedEventsList.add(createdEvent);
+
+      _events = updatedEventsList;
+
+      return true;
+    });
+
+    _isLoading = false;
+
+    notifyListeners();
+
 
     return success;
   }

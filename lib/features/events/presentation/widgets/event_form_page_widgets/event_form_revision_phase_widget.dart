@@ -118,6 +118,8 @@ class EventFormRevisionPhaseWidget extends StatelessWidget {
         RevisionPhaseAditionalProductsWidget(
           eventValue: totalEventStringValue,
           products: products,
+          ticketsAcquired: null,
+          ticketsAvailable: formController.ticketsAvailableController.text,
         ),
 
         if (formController.eventImage == null &&

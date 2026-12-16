@@ -12,16 +12,18 @@ class MembershipRequest {
   final DateTime requestedAt; //horario que o membro se cadastrou, é usado em todas as solicitações - PROF
   final String memberBelt;
 
-  final MembershipRequestStatus status;
-  final String? rejectionReason; // opcional até ele for rejeitado
-  final String? changeReason; // opcional até que ele peça pro membro corrigir corda ou apelido
   final DateTime? updatedAt; //hr da ultima atualização depois da correção, é usado em todas as solicitações - PROF
+  final String? changeReason; // opcional até que ele peça pro membro corrigir corda ou apelido
+  final String? migrationReason;
+  final String? rejectionReason; // opcional até ele for rejeitado
+  final MembershipRequestStatus status;
 
 
   const MembershipRequest({
     this.updatedAt,
     this.changeReason,
     this.rejectionReason,
+    this.migrationReason,
 
     required this.id,
     required this.classId,

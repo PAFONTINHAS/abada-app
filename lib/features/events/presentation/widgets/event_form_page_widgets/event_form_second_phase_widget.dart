@@ -65,6 +65,16 @@ class EventFormSecondPhaseWidget extends StatelessWidget {
               hasMask: true,
               controller: formController.eventValueController,
             ),
+
+            CustomTextInput(
+              label: "Quantidade de ingressos disponíveis",
+              keyboardType: const TextInputType.numberWithOptions(),
+              hintText: "0",
+              controller: formController.ticketsAvailableController,
+            ),
+
+            
+
           ],
         ),
 

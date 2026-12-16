@@ -6,9 +6,9 @@ import 'package:sistema_abada_capoeira/core/requests/domain/entities/generic_req
 class EventRequestEntity extends GenericRequestCreationParameters {
 
   EventRequestEntity({
-    this.decidedBy,
-    this.decidedAt,   
-    this.decidedByName,
+    super.decidedBy,
+    super.decidedAt,   
+    super.decidedByName,
     this.eventCancelationAditionalDataEntity,
 
     required this.eventId,
@@ -16,8 +16,8 @@ class EventRequestEntity extends GenericRequestCreationParameters {
     required this.eventName,
     required this.endingDate,
     required this.requestType,
-    required this.requesterId,
-    required this.requesterNickname,
+    required super.requesterId,
+    required super.requesterNickname,
 
     super.status,
     super.updatedAt,
@@ -29,13 +29,8 @@ class EventRequestEntity extends GenericRequestCreationParameters {
 
   final String eventId;
   final String eventName;
-  final String? decidedBy;
   final DateTime initDate;
-  final String requesterId;
-  final DateTime? decidedAt;
   final DateTime endingDate;
-  final String? decidedByName;
-  final String requesterNickname;
   final EventRequestType requestType;
   final EventCancelationAditionalDataEntity? eventCancelationAditionalDataEntity;
 

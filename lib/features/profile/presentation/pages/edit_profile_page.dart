@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sistema_abada_capoeira/core/utils/app_message_handler.dart';
-import 'package:sistema_abada_capoeira/features/profile/domain/entities/user_profile_entity.dart';
+import 'package:sistema_abada_capoeira/features/auth/domain/extensions/user_role_extension.dart';
 import 'package:sistema_abada_capoeira/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/widgets/profile_header_widget.dart';
 import 'package:sistema_abada_capoeira/features/profile/presentation/controllers/profile_controller.dart';
@@ -69,7 +69,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final success = await _formController.requestChange();
     if (!mounted) return;
     if (success) {
-      AppMessageHandler.showSuccess(context, 'Solicitação enviada para análise.');
+      AppMessageHandler.showSuccess(
+        context,
+        'Solicitação enviada para análise.',
+      );
     } else {
       AppMessageHandler.showError(
         context,
@@ -129,8 +132,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 selector: (_, controller) => controller.isUploadingPhoto,
                 builder: (_, isUploadingPhoto, _) => ProfileHeaderWidget(
                   userName: profile.displayName,
-                  roleLabel: profile.role.name,
-                  cityLabel: _cityLabel(profile),
+                  roleLabel: UserRoleExtension.convertToUIText(profile.role),
+                  // cityLabel: _cityLabel(profile),
                   photoUrl: profile.photoUrl ?? '',
                   isEditable: true,
                   avatarRadius: 48,
@@ -153,12 +156,5 @@ class _EditProfilePageState extends State<EditProfilePage> {
     );
   }
 
-  String _cityLabel(UserProfileEntity? profile) {
-    if (profile == null) return '';
-    final city = profile.city;
-    final state = profile.state;
-    if (city.isEmpty) return state;
-    if (state.isEmpty) return city;
-    return '$city - $state';
-  }
+
 }

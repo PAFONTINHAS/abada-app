@@ -58,6 +58,33 @@ class AuthController extends ChangeNotifier {
     }
 
   }
+  
+  Future<bool> switchDevProfile({
+    required String email,
+    required UserRole targetRole,
+  }) async {
+    try {
+      // 1. Notifica o estado inicializando (faz o AppRouter jogar para a splash)
+      notifyListeners();
+
+      // 2. Faz o login real no Firebase com a senha padrão dos perfis dev
+      final UserCredential credential = await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: '!Senha123456',
+      );
+
+      _user = credential.user;
+
+      setAuthStatus(AuthStatus.initializing);
+      
+      return true;
+    } catch (e) {
+      // Caso falhe, retorna ao estado desautenticado ou trata o erro
+      _status = AuthStatus.unauthenticated;
+      notifyListeners();
+      return false;
+    }
+  }
 
   Future<bool> logoutUser() async {
     final result = await _logoutUserUsecase.call();

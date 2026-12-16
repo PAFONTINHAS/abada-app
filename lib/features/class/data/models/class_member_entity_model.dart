@@ -10,6 +10,16 @@ class ClassMemberEntityModel extends ClassMemberEntity {
     required super.displaySensitiveData,
   });
 
+  factory ClassMemberEntityModel.fromMap(Map<String, dynamic> map) {
+    return ClassMemberEntityModel(
+      studentId: map['id'],
+      belt: map['belt'],
+      displaySensitiveData: map['displaySensitiveData'],
+      name: map['name'],
+      nickname: map['nickname'],
+    );
+  }
+  
   factory ClassMemberEntityModel.fromSnapshot(DocumentSnapshot document) {
     final data = document.data() as Map<String, dynamic>;
 

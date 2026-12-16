@@ -122,7 +122,7 @@ class ClassCardWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "${classEntity.members.length}",
+                            "${classEntity.membersQuantity}",
                             style: TextStyle(
                               color: ColorConstants.indigoColor,
                               fontWeight: FontWeight.bold,

@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sistema_abada_capoeira/core/router/route_controller.dart';
+import 'package:sistema_abada_capoeira/features/regional_metrics/domain/entities/regional_metrics_entity.dart';
+import 'package:sistema_abada_capoeira/features/regional_metrics/presentation/controllers/regional_metrics_controller.dart';
 import 'package:sistema_abada_capoeira/shared/appBar/custom_app_bar_widget.dart';
 import 'package:sistema_abada_capoeira/shared/body/standard_scaffold_body_widget.dart';
 import 'package:sistema_abada_capoeira/shared/section_widgets/section_title_widget.dart';
@@ -12,6 +16,9 @@ class CoordinatorDashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    final metricsController = context.read<RegionalMetricsController>();
+
+    final regionalMetrics = metricsController.regionalMetrics;
 
     return Scaffold(
       appBar: CustomAppBarWidget(
@@ -24,9 +31,29 @@ class CoordinatorDashboardPage extends StatelessWidget {
           children: [
             SectionTitleWidget(sectionTitle: "Resumo da região"),
             const RegionalMetricSummaryCardListWidget(),
-            
-            SectionTitleWidget(sectionTitle: "Métricas Rápidas"),
-            const RapidMetricsChartWidget(),
+
+
+            Selector<RegionalMetricsController, RegionalMetricsEntity?>(
+              selector: (_, controller) => controller.regionalMetrics,
+              builder: (context, metrics, child) {
+                if (metrics == null) return SizedBox.shrink();
+
+                return Column(
+                  children: [
+                    SectionTitleWidget(
+                      sectionTitle: "Métricas Rápidas",
+                      onPressed: () => RouteController.redirectToMetricsPage(
+                        context: context,
+                      ),
+                      onPressedTitle: "Ver Métricas Regionais",
+                    ),
+                    BeltsBarChart(
+                      beltDistribution: metrics.distributions.beltDistribution,
+                    ),
+                  ],
+                );
+              },
+            ),
 
             const EventRequestsSectionWidget(),
            

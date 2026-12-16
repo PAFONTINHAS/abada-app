@@ -28,31 +28,30 @@ class EventRequestSubmissionController extends ChangeNotifier {
   Future<bool> createEventRequest(
     EventEntity event,
     File? eventImage,
+    List<EventEntity> events,
   ) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
 
-    try {
       final result = await _createEventRequestUsecase.call(
         event,
         eventImage,
+        events
       );
 
-      return result.fold(
+      final success = result.fold(
         (failure) {
           _errorMessage = failure.message;
           return false;
         },
         (_) => true,
       );
-    } catch (exception) {
-      _errorMessage = 'Não foi possível criar a solicitação.';
-      return false;
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
+    
+    _isLoading = false;
+    notifyListeners();
+
+    return success;
   }
 
   Future<bool> resubmitEventRequest({
@@ -60,7 +59,9 @@ class EventRequestSubmissionController extends ChangeNotifier {
     required EventEntity event,
     required File? eventImage,
   }) async {
-    if (requestId == null || requestId.trim().isEmpty || event.eventId.trim().isEmpty) {
+    if (requestId == null ||
+        requestId.trim().isEmpty ||
+        event.eventId.trim().isEmpty) {
       _errorMessage = 'Solicitação ou evento inválido.';
       notifyListeners();
       return false;
@@ -70,30 +71,27 @@ class EventRequestSubmissionController extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
 
-    try {
-      final result = await _resubmitEventRequestUsecase.call(
-        requestId,
-        event,
-        eventImage,
-      );
+    final result = await _resubmitEventRequestUsecase.call(
+      requestId,
+      event,
+      eventImage,
+    );
 
-      return result.fold(
-        (failure) {
-          _errorMessage = failure.message;
-          return false;
-        },
-        (status) {
-          _savedStatus = status;
-          return true;
-        },
-      );
-    } catch (exception) {
-      _errorMessage = 'Não foi possível reenviar o evento.';
-      return false;
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
+    final success = result.fold(
+      (failure) {
+        _errorMessage = failure.message;
+        return false;
+      },
+      (status) {
+        _savedStatus = status;
+        return true;
+      },
+    );
+
+    _isLoading = false;
+    notifyListeners();
+
+    return success;
   }
 
   void reset() {

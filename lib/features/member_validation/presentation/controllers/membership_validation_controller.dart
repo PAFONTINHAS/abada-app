@@ -7,21 +7,25 @@ import 'package:sistema_abada_capoeira/core/services/logging_service.dart';
 import '../../domain/usecases/get_professor_membership_requests_usecase.dart';
 
 class MembershipValidationController extends ChangeNotifier {
-  final GetProfessorMembershipRequestsUseCase getProfessorRequestsUsecase;
-  final ApproveMembershipRequestUseCase approveMembershipRequestUsecase;
-  final RequestMembershipChangesUseCase requestMembershipChangesUsecase;
-  final RejectMembershipRequestUsecase rejectMembershipRequestUsecase;
+  final GetProfessorMembershipRequestsUseCase _getProfessorRequestsUsecase;
+  final ApproveMembershipRequestUseCase _approveMembershipRequestUsecase;
+  final RequestMembershipChangesUseCase _requestMembershipChangesUsecase;
+  final RejectMembershipRequestUsecase _rejectMembershipRequestUsecase;
 
-  MembershipValidationController({
-    required this.getProfessorRequestsUsecase,
-    required this.approveMembershipRequestUsecase,
-    required this.requestMembershipChangesUsecase,
-    required this.rejectMembershipRequestUsecase,
-  });
+
+  MembershipValidationController(
+    this._getProfessorRequestsUsecase,
+    this._approveMembershipRequestUsecase,
+    this._requestMembershipChangesUsecase,
+    this._rejectMembershipRequestUsecase,
+  );
 
   List<MembershipRequest> requests = [];
 
-  bool isLoading = false;
+
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
   String? errorMessage;
   String? actionErrorMessage;
 
@@ -45,12 +49,13 @@ class MembershipValidationController extends ChangeNotifier {
   Future<void> loadRequests(String professorId) async {
     final version = ++_loadVersion;
 
-    isLoading = true;
+    _isLoading = true;
+    
     errorMessage = null;
     _notify();
 
     try {
-      final result = await getProfessorRequestsUsecase.call(professorId);
+      final result = await _getProfessorRequestsUsecase.call(professorId);
 
       if (_disposed || version != _loadVersion) return;
 
@@ -65,7 +70,8 @@ class MembershipValidationController extends ChangeNotifier {
       }
     } finally {
       if (!_disposed && version == _loadVersion) {
-        isLoading = false;
+        _isLoading = false;
+
         _notify();
       }
     }
@@ -95,14 +101,20 @@ class MembershipValidationController extends ChangeNotifier {
       LoggingService.displayError('Error processing request: $error');
       return false;
     } finally {
-      _processingRequestIds.remove(requestId);
-      _notify();
+
+        final updatedRequests = List.from(requests);
+
+        updatedRequests.removeWhere((currentRequest) => currentRequest == requestId);
+
+        requests = List.from(updatedRequests);
+
+        notifyListeners();
     }
   }
 
   Future<bool> approve(MembershipRequest request, String professorId) {
     return _executeAction(request.id, () async {
-      final result = await approveMembershipRequestUsecase.call(request);
+      final result = await _approveMembershipRequestUsecase.call(request);
 
       return result.fold((failure) {
         actionErrorMessage = failure.message;
@@ -111,7 +123,7 @@ class MembershipValidationController extends ChangeNotifier {
 
         final updatedRequests = List.from(requests);
 
-        updatedRequests.remove((currentRequest) => currentRequest == request.id);
+        updatedRequests.removeWhere((currentRequest) => currentRequest == request.id);
 
         requests = List.from(updatedRequests);
 
@@ -128,7 +140,7 @@ class MembershipValidationController extends ChangeNotifier {
     String professorId,
   ) {
     return _executeAction(requestId, () async {
-      final result = await requestMembershipChangesUsecase.call(
+      final result = await _requestMembershipChangesUsecase.call(
         requestId,
         changeReason,
       );
@@ -146,7 +158,7 @@ class MembershipValidationController extends ChangeNotifier {
     String professorId,
   ) {
     return _executeAction(requestId, () async {
-      final result = await rejectMembershipRequestUsecase.call(
+      final result = await _rejectMembershipRequestUsecase.call(
         requestId,
         rejectReason,
       );
@@ -154,7 +166,16 @@ class MembershipValidationController extends ChangeNotifier {
       return result.fold((failure) {
         actionErrorMessage = failure.message;
         return false;
-      }, (_) => true);
+      }, (_) {
+          final updatedRequests = List.from(requests);
+
+        updatedRequests.removeWhere((currentRequest) => currentRequest == requestId);
+
+        requests = List.from(updatedRequests);
+
+        notifyListeners();
+        return true;
+      });
     });
   }
 
